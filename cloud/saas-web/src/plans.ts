@@ -1,10 +1,10 @@
-// Plans and their yearly prices. Set from Petpooja's published rate card (petpooja.com/pricing, Nov 2026),
-// 10% lower. Prices are per outlet, per year, before GST.
+// Plans and their yearly prices. Matched to Petpooja's plans (Base, Growth, Scale on petpooja.com/pricing, Nov 2026)
+// at half their price (2026-11-29). Prices are per outlet, per year, before GST.
 
 /** Petpooja's yearly price for the matching plan (₹, before tax): what ours are set from. */
 export const REFERENCE_PRICES = { base: 12_000, growth: 20_000, scale: 30_000 } as const;
-/** Our prices are this much below the reference. */
-export const DISCOUNT = 0.1;
+/** Our prices are this much below the reference: half. */
+export const DISCOUNT = 0.5;
 
 export type PlanCode = keyof typeof REFERENCE_PRICES;
 
@@ -20,45 +20,57 @@ export interface Plan {
 }
 
 /**
- * The Free plan (2026-11-22): every feature on one billing PC per product (Fine Dine: plus 1 captain phone and 1
- * kitchen screen; QSR: plus 1 kitchen screen), no bill or menu limits, for as long as the shop uses it. Every account
- * moves to it after the 30-day trial; PosiNext Cloud renews its key by itself (posinext-cloud hub/src/licences.ts).
+ * The Free plan (2026-11-29, modelled on Zoho POS's Free): one billing PC per product, for businesses billing up to
+ * ₹12 lakh a year (PosiNext Cloud counts the synced bills of the last 365 days: hub/src/licences.ts freeSales). Every
+ * account moves to it after the 30-day trial; the cloud renews its key by itself while the account is under the limit.
+ * The captain app, kitchen display, more kitchen stations, Table QR, WhatsApp bills, purchases, recipes and a second
+ * owner are paid: the apps refuse them on a Free key.
  */
+export const FREE_SALES_LIMIT_PAISE = 12_00_000_00;
 export const FREE_PLAN = {
   name: "Free",
-  about: "Every feature on one billing PC, free for as long as you use it.",
+  about: "One billing PC, for businesses billing up to ₹12 lakh a year.",
   features: [
     "Fine Dine (DinePOS) or QSR (quickPOS), or both",
     "Billing with GST, KOT and UPI, works offline",
-    "Captain app and kitchen display (1 each)",
-    "Table QR ordering, website and app orders, Swiggy and Zomato",
-    "Menu, stock, recipes, reports and backups",
-    "No limit on bills, menu items or sales",
+    "Tables and floor plan (Fine Dine)",
+    "Website and app orders, Swiggy and Zomato",
+    "Menu, stock, reports and backups",
+    "No limit on bills or menu items",
+    "One owner, any number of staff",
     "Help centre and email support",
   ],
 } as const;
 
-/** 10% off, rounded to the rupee. */
+/** Half the reference price, rounded to the rupee. */
 export const priceFrom = (reference: number) => Math.round(reference * (1 - DISCOUNT));
 
 export const PLANS: Plan[] = [
   {
-    code: "base", name: "Base", about: "More PCs, and we set it up and train your team.", price: priceFrom(REFERENCE_PRICES.base),
+    // like Petpooja's Base: billing, stock, purchases, aggregators, unlimited users and terminals, online training
+    code: "base", name: "Base", about: "Everything to run one restaurant, on as many PCs as you need.", price: priceFrom(REFERENCE_PRICES.base),
     features: [
-      "More billing PCs, captain phones and kitchen screens",
+      "Unlimited billing PCs and owners",
+      "No limit on yearly sales",
+      "Purchases and recipe-based stock",
+      "More kitchen stations",
+      "Bills on WhatsApp",
       "Online installation and training",
       "Support by ticket and email",
     ],
   },
   {
-    code: "growth", name: "Growth", about: "For busier floors, kitchens and online orders.", price: priceFrom(REFERENCE_PRICES.growth), popular: true,
+    // like Petpooja's Growth (Operations Manager): captain app, scan & QR order, waiter calling, kitchen display, 1 visit
+    code: "growth", name: "Growth", about: "For busier floors and kitchens.", price: priceFrom(REFERENCE_PRICES.growth), popular: true,
     features: [
-      "Captain app, kitchen display and Table QR on every device you need",
-      "ODS: website, app, Swiggy and Zomato orders on one screen",
+      "Captain app for waiters",
+      "Kitchen display (KDS)",
+      "Table QR ordering and waiter calling",
       "Installation and training: 1 visit",
     ],
   },
   {
+    // like Petpooja's Scale: 2 visits
     code: "scale", name: "Scale", about: "For high-volume outlets that want us on site.", price: priceFrom(REFERENCE_PRICES.scale),
     features: [
       "Installation and training: 2 visits",

@@ -11,7 +11,7 @@ P = [
                  "One-tap KOTs routed straight to the right kitchen station",
                  "Split bills, discounts, taxes and service charges handled automatically"],
         title="Fine Dine POS Software for Restaurants in India | POSINEXT",
-        desc="Fine dine restaurant POS with a live floor plan, station-wise KOTs, captain app, split bills, GST billing and offline mode. Free plan on one PC; paid plans from ₹10,800 a year.",
+        desc="Fine dine restaurant POS with a live floor plan, station-wise KOTs, captain app, split bills, GST billing and offline mode. Free plan on one PC; paid plans from ₹6,000 a year.",
         h1="Fine dine restaurant POS that keeps every table moving",
         lead="POSINEXT Fine Dine (DinePOS) runs on your outlet's Windows PC and keeps billing even when the internet is down. See every table live, fire KOTs to the right kitchen station, split bills any way guests ask and close the day with a Z-report.",
         features=[
@@ -30,7 +30,7 @@ P = [
               ("Which printers does it support?", "58 mm and 80 mm thermal printers that use ESC/POS, on your network (LAN or Wi-Fi) or by USB through Windows. Each kitchen station can have its own printer."),
               ("Can guests split the bill?", "Yes: equally, by item (including one dish shared between guests) or by share. Each part is rounded so the parts always add up to the bill total, and each part is paid on its own."),
               ("Does it handle table reservations?", "Yes. Bookings hold their tables ahead of time, and a waitlist lets you seat walk-ins in order."),
-              ("How much does the fine dine POS cost?", 'The Free plan is ₹0 on one billing PC with every feature; paid plans for more PCs and support start at ₹10,800 per outlet per year plus GST. See <a href="/pricing/">pricing</a> for what each plan includes.')],
+              ("How much does the fine dine POS cost?", 'The Free plan is ₹0 on one billing PC, with tables, KOTs and GST billing, for businesses billing up to ₹12 lakh a year; paid plans for the captain app, kitchen display, more PCs and support start at ₹6,000 per outlet per year plus GST. See <a href="/pricing/">pricing</a> for what each plan includes.')],
         related=["captain-app", "table-qr-ordering", "swiggy-zomato-integration"],
         kw="fine dine POS, restaurant POS software, table management, KOT software, restaurant billing software India"),
     dict(
@@ -61,7 +61,7 @@ P = [
               ("Is it right for a café, bakery or tiffin centre?", "Yes. QSR is made for counter service of any kind: quick-service restaurants, cafés, bakeries, tiffin centres, food courts and cloud kitchens."),
               ("Can I take Swiggy and Zomato orders?", 'Yes, with the ODS screen: website, app, Swiggy and Zomato orders appear on one screen and KOTs print automatically. See <a href="/swiggy-zomato-integration/">Swiggy &amp; Zomato integration</a>.'),
               ("Which printers work?", "58 mm and 80 mm thermal receipt printers by USB, LAN or Wi-Fi. A USB printer can be set up from the billing screen in one tap."),
-              ("How much does it cost?", 'Free on one billing PC with every feature (the Free plan). Paid plans for more PCs and support start at ₹10,800 per outlet per year plus GST. See <a href="/pricing/">pricing</a>.')],
+              ("How much does it cost?", 'Free on one billing PC for businesses billing up to ₹12 lakh a year (the Free plan). Paid plans for more features, PCs and support start at ₹6,000 per outlet per year plus GST. See <a href="/pricing/">pricing</a>.')],
         related=["swiggy-zomato-integration", "online-ordering-website", "cloud-kitchen-software"],
         kw="QSR POS, quick service restaurant billing software, cafe billing software, tiffin centre billing, counter billing software"),
     dict(
@@ -91,7 +91,7 @@ P = [
               ("Does QR ordering work with my POS?", "Table QR is an add-on for POSINEXT Fine Dine (DinePOS). Orders appear on the floor plan and KOTs print like any other order."),
               ("Can staff check QR orders before they go to the kitchen?", "Yes. Choose staff accepting, and each QR order waits for a staff member to accept it. Or choose automatic accepting to send it straight through."),
               ("How do guests pay?", "Guests see their running bill and can pay by UPI; the cashier confirms the payment. They can also pay at the counter as usual."),
-              ("What does Table QR cost?", 'Table QR ordering and waiter calling are included in the Growth plan, ₹18,000 per outlet per year plus GST. See <a href="/pricing/">pricing</a>.')],
+              ("What does Table QR cost?", 'Table QR ordering and waiter calling are included in the Growth plan, ₹10,000 per outlet per year plus GST. See <a href="/pricing/">pricing</a>.')],
         related=["fine-dine-pos", "captain-app", "online-ordering-website"],
         kw="QR code ordering system, QR menu for restaurant, table ordering system, contactless ordering India, scan and order"),
     dict(
@@ -149,7 +149,7 @@ P = [
         faqs=[("Can I run several brands from one kitchen?", "Yes. Orders for every brand and channel come to one screen and one kitchen display, so the kitchen works from a single queue. Book a demo and we will set it up for your brands."),
               ("Which channels are supported?", "Swiggy, Zomato, your own ordering website and your own app."),
               ("Do I need someone watching the tablets?", "No. Orders can be accepted automatically and their KOTs print straight away; a chime repeats until every order is handled."),
-              ("What does it cost?", 'Online orders on one screen (ODS) are part of the Growth plan, ₹18,000 per outlet per year plus GST. See <a href="/pricing/">pricing</a>.')],
+              ("What does it cost?", 'Online orders on one screen (ODS) are in every plan, the Free plan too. See <a href="/pricing/">pricing</a>.')],
         related=["swiggy-zomato-integration", "qsr-pos", "food-delivery-app"],
         kw="cloud kitchen software, cloud kitchen POS, dark kitchen management, multi brand kitchen, kitchen display system"),
     dict(
@@ -267,7 +267,7 @@ P = [
               ("Do I need my own Swiggy and Zomato accounts?", "Yes. Your restaurant must be listed on Swiggy and/or Zomato; POSINEXT connects those listings to your POS."),
               ("Which POS does the integration work with?", "Both POSINEXT QSR (Tiffin POS, on the ODS screen) and Fine Dine (DinePOS)."),
               ("Does the menu sync to Swiggy and Zomato?", "Your POS menu is published to the platforms from POSINEXT, and orders are billed at the channel's price."),
-              ("What does it cost?", 'Swiggy and Zomato orders on one screen (ODS) are part of the Growth plan, ₹18,000 per outlet per year plus GST. See <a href="/pricing/">pricing</a>.')],
+              ("What does it cost?", 'Swiggy and Zomato orders on one screen (ODS) are in every plan, the Free plan too. See <a href="/pricing/">pricing</a>.')],
         related=["cloud-kitchen-software", "qsr-pos", "online-ordering-website"],
         kw="Swiggy Zomato POS integration, Zomato POS integration, Swiggy integration, online order management, auto accept Swiggy orders"),
 ]

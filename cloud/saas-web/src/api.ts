@@ -107,7 +107,8 @@ export const account = {
   changePassword: (current: string, password: string) => api<{ ok: true }>("POST", "/v1/account/password", { current, password }),
   setProducts: (products: ProductCode[]) => api<{ products: ProductCode[] }>("POST", "/v1/account/products", { products }),
   downloads: () => api<{ downloads: Download[] }>("GET", "/v1/downloads"),
-  licences: () => api<{ licences: Licence[] }>("GET", "/v1/account/licences"),
+  /** freePlan: the account's synced sales of the last 365 days against the Free plan's limit (clouds from 2026-11-29). */
+  licences: () => api<{ licences: Licence[]; freePlan?: { salesPaise: number; limitPaise: number; eligible: boolean } }>("GET", "/v1/account/licences"),
   sessions: () => api<{ sessions: SignIn[] }>("GET", "/v1/account/sessions"),
   revokeSession: (id: string) => api<{ ok: true }>("POST", `/v1/account/sessions/${encodeURIComponent(id)}/revoke`),
   revokeOtherSessions: () => api<{ ok: true; signedOut: number }>("POST", "/v1/account/sessions/revoke-others"),

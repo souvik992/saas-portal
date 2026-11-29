@@ -314,7 +314,7 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": "POSINEXT", "alte
                         {"@type": "ContactPoint", "contactType": "sales", "url": SITE + "/book-a-demo/", "areaServed": "IN"}]}
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "name": "POSINEXT", "alternateName": ["PosiNext", "Posi Next", "posinext.com"], "url": SITE + "/",
            "inLanguage": "en-IN", "publisher": {"@id": SITE + "/#org"}}
-OFFERS = {"@type": "AggregateOffer", "priceCurrency": "INR", "lowPrice": "0", "highPrice": "27000", "offerCount": "4",
+OFFERS = {"@type": "AggregateOffer", "priceCurrency": "INR", "lowPrice": "0", "highPrice": "15000", "offerCount": "4",
           "url": SITE + "/pricing/"}
 
 

@@ -5,7 +5,7 @@ export const TRIAL_DAYS = 30;
 
 /**
  * What the licence card on the dashboard says, from the account's licences: a paid (or hand-made) licence wins, then
- * the Free plan (every feature on one PC; PosiNext Cloud moves a trial to it before the trial ends), then a trial.
+ * the Free plan (one PC, for businesses billing up to ₹12 lakh a year; PosiNext Cloud moves a trial to it before the trial ends), then a trial.
  */
 export function licenceSummary(licences: Licence[], products: ProductCode[], now = Date.now()):
   { kind: "none" | "trial" | "ended" | "free" | "licensed"; daysLeft: number; until: number | null } {
