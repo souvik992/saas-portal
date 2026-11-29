@@ -1,0 +1,28 @@
+{
+  "slug": "restaurant-kot-guide",
+  "title": "What is KOT in a restaurant? Kitchen order ticket guide",
+  "description": "Learn how kitchen order tickets communicate items, modifiers and amendments, and how to test restaurant kitchen order routing.",
+  "published_on": "2026-11-29",
+  "status": "published",
+  "category": "Restaurant POS",
+  "body_html": "<p>A kitchen order ticket communicates what to prepare; it is not the customer's payment receipt.</p><h2>What a KOT contains</h2><p>A useful ticket includes the order reference, items, quantities, modifiers, preparation notes and table or takeaway reference where relevant.</p><h2>Handle changes</h2><p>If an item is cancelled after preparation begins, communicate that change to the kitchen and record its reason. Keep payment records separate from kitchen instructions.</p><h2>Test the workflow</h2><p>Create two orders with different modifiers, amend one and check whether the kitchen receives the correct update. Verify printer or display recovery after a disruption.</p><h2>Try PosiNext</h2><p>Use these tests when evaluating any restaurant POS, including PosiNext.</p><p><a href=\"https://portal.posinext.com/register\">Start your trial</a></p><p>For further evaluation, read the <a href=\"/blog/how-to-choose-restaurant-pos-software-india/\">restaurant POS selection guide</a> and <a href=\"/blog/restaurant-pos-hardware-india/\">hardware checklist</a>.</p>",
+  "faqs": [
+    {
+      "question": "What does KOT stand for?",
+      "answer": "Kitchen order ticket."
+    },
+    {
+      "question": "Is a KOT a receipt?",
+      "answer": "No, it communicates preparation instructions."
+    },
+    {
+      "question": "How do I handle cancellations?",
+      "answer": "Notify the kitchen and record the reason."
+    },
+    {
+      "question": "Can a display replace printed KOTs?",
+      "answer": "Yes, if the software and workflow support it."
+    }
+  ],
+  "image_alt": "What is KOT in a restaurant? Kitchen order ticket guide"
+}
