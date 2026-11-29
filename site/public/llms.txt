@@ -31,6 +31,11 @@ Prices: Free plan ₹0 (every feature on one billing PC, no limits on bills or m
 
 ## Guides
 
+- [Free restaurant POS software in India: what is actually free?](https://posinext.com/blog/free-restaurant-pos-india/): Compare free restaurant POS plans, trials, hardware and renewal costs before selecting billing software for your outlet.
+- [Petpooja alternative in India: POS migration checklist](https://posinext.com/blog/petpooja-alternative/): Compare Petpooja alternatives using written quotes, hardware compatibility, menu migration, kitchen workflows and billing tests.
+- [POS for cafés, QSRs and cloud kitchens](https://posinext.com/blog/pos-for-cafes-qsr/): Evaluate café and quick-service POS software for menu modifiers, counter speed, kitchen handoffs and takeaway order accuracy.
+- [What is KOT in a restaurant? Kitchen order ticket guide](https://posinext.com/blog/restaurant-kot-guide/): Learn how kitchen order tickets communicate items, modifiers and amendments, and how to test restaurant kitchen order routing.
+- [Restaurant POS hardware in India: billing and printer checklist](https://posinext.com/blog/restaurant-pos-hardware-india/): Choose restaurant POS hardware in India with a practical checklist for billing computers, receipt printers, kitchen stations, power backup and testing.
 - [Food Influencer Marketing for Restaurants in India: Briefs, Pay, ROI](https://posinext.com/blog/food-influencer-marketing-restaurants-india/): Food influencer marketing for restaurants in India: find local creators, write a brief, set fair ₹ fees, follow ASCI and TDS rules and track bills per code.
 - [Instagram Marketing for Restaurants in India: Reels That Fill Tables](https://posinext.com/blog/instagram-marketing-restaurants-india/): Instagram marketing for restaurants in India: what the algorithm rewards, a reels plan, creator rules (ASCI), boosting with a ₹ example and tracking results.
 - [ONDC for Restaurants: How to Join, Real Costs and Results](https://posinext.com/blog/ondc-for-restaurants-india/): ONDC for restaurants in India: how to join through a seller app, what it really costs per order (with a ₹ example), and what results to expect in 2026.
