@@ -155,11 +155,17 @@ function CodeSignIn({ onDone, onPassword }: { onDone: () => void; onPassword: ()
 }
 
 /** The 6-digit email code: after sign-up, or when signing in before the email was confirmed. */
-function VerifyCode({ email, onDone, onPhone }: { email: string; onDone: () => void; onPhone: (s: PhoneStep) => void }) {
+/**
+ * `notice`: what the sign-in said (e.g. a new code could not be sent just now). `password`, when known (sign-up, sign-in),
+ * fills in the "wrong email?" form, which needs it to prove the account is theirs.
+ */
+function VerifyCode({ email: first, notice, password = "", onDone, onPhone }: { email: string; notice?: string | null; password?: string; onDone: () => void; onPhone: (s: PhoneStep) => void }) {
+  const [email, setEmail] = useState(first);
   const [code, setCode] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(notice ?? null);
   const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [changing, setChanging] = useState(false);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     const bad = checkCode(code);
@@ -168,9 +174,13 @@ function VerifyCode({ email, onDone, onPhone }: { email: string; onDone: () => v
     try { await account.verify(email, code.trim()); onDone(); } catch (err) { const ps = phoneStepOf(err); if (ps) onPhone(ps); else setError(message(err)); } finally { setBusy(false); }
   };
   const resend = async () => {
-    setError(null);
+    setError(null); setInfo(null);
     try { await account.resend(email); setInfo("We have sent a new code."); } catch (err) { setError(message(err)); }
   };
+  if (changing) {
+    return <ChangeEmail email={email} password={password} onCancel={() => setChanging(false)}
+      onDone={(next) => { setEmail(next); setCode(""); setError(null); setInfo(`We have sent a new code to ${next}.`); setChanging(false); }} />;
+  }
   return (
     <form className="stack" onSubmit={(e) => void submit(e)} noValidate>
       <div>
@@ -185,6 +195,50 @@ function VerifyCode({ email, onDone, onPhone }: { email: string; onDone: () => v
       </Field>
       <button className="btn btn-primary btn-lg btn-block" disabled={busy}>{busy ? "Checking…" : "Confirm email"}</button>
       <div className="links"><span className="muted">No email? Check spam, or</span><button type="button" className="btn btn-ghost" onClick={() => void resend()}>send a new code</button></div>
+      <div className="links"><span className="muted">Wrong email address?</span><button type="button" className="btn btn-ghost" onClick={() => { setError(null); setInfo(null); setChanging(true); }}>Change it</button></div>
+    </form>
+  );
+}
+
+/** Correct the email before it is confirmed; the password proves the account is theirs. */
+function ChangeEmail({ email, password: known, onDone, onCancel }: { email: string; password: string; onDone: (email: string) => void; onCancel: () => void }) {
+  const [next, setNext] = useState("");
+  const [password, setPassword] = useState(known);
+  const [errors, setErrors] = useState<{ newEmail?: string | undefined; password?: string | undefined }>({});
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    const bad = { ...(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(next.trim()) ? {} : { newEmail: "Enter a valid email address." }), ...(password ? {} : { password: "Enter your password." }) };
+    setErrors(bad); setError(null);
+    if (Object.keys(bad).length) return;
+    setBusy(true);
+    try { onDone((await account.changeEmail(email, password, next.trim())).email); }
+    catch (err) {
+      if (err instanceof ApiError && Object.keys(err.fields).length) setErrors(err.fields as typeof errors);
+      else if (err instanceof ApiError && err.code === "BAD_LOGIN") setErrors({ password: "The password is not right." });
+      else setError(message(err));
+    } finally { setBusy(false); }
+  };
+  return (
+    <form className="stack" onSubmit={(e) => void submit(e)} noValidate>
+      <div>
+        <h2>Change your email</h2>
+        <p className="muted">Your account was made with <b>{email}</b>. Enter the right address and we send the code there.</p>
+      </div>
+      <Notice>{error}</Notice>
+      <Field label="New email" error={errors.newEmail}>
+        <input className="input" type="email" autoComplete="email" value={next} autoFocus aria-invalid={!!errors.newEmail}
+          onChange={(e) => { setNext(e.target.value); setErrors({ ...errors, newEmail: undefined }); }} />
+      </Field>
+      {known && !errors.password ? null : (
+        <Field label="Password" error={errors.password} hint="The password you chose when you signed up.">
+          <input className="input" type="password" autoComplete="current-password" value={password} aria-invalid={!!errors.password}
+            onChange={(e) => { setPassword(e.target.value); setErrors({ ...errors, password: undefined }); }} />
+        </Field>
+      )}
+      <button className="btn btn-primary btn-lg btn-block" disabled={busy}>{busy ? "Sending…" : "Send the code there"}</button>
+      <div className="links"><button type="button" className="btn btn-ghost" onClick={onCancel}>Back</button></div>
     </form>
   );
 }
@@ -245,7 +299,7 @@ export function Register() {
   const welcome = () => void reload().then(() => navigate("/app?welcome=1"));
   if (phoneStep) return <AuthPage side={side} photo="register" frame="grow"><VerifyPhone step={phoneStep} onDone={welcome} /></AuthPage>;
   if (verifying) {
-    return <AuthPage side={side} photo="register" frame="grow"><VerifyCode email={verifying} onDone={welcome} onPhone={setPhoneStep} /></AuthPage>;
+    return <AuthPage side={side} photo="register" frame="grow"><VerifyCode email={verifying} password={form.password} onDone={welcome} onPhone={setPhoneStep} /></AuthPage>;
   }
   return (
     <AuthPage side={side} photo="register" frame="grow">
@@ -310,6 +364,7 @@ export function Login() {
   const captcha = useCaptcha();
   const [busy, setBusy] = useState(false);
   const [verifying, setVerifying] = useState<string | null>(null);
+  const [verifyNotice, setVerifyNotice] = useState<string | null>(null);
   const [phoneStep, setPhoneStep] = useState<PhoneStep | null>(null);
   const [withCode, setWithCode] = useState(false);
   const checks = usePortalChecks();
@@ -331,7 +386,11 @@ export function Login() {
       const ps = phoneStepOf(err);
       if (ps) setPhoneStep(ps);
       else if (err instanceof ApiError && err.code === "CAPTCHA_WRONG") setErrors({ captcha: err.message });
-      else if (err instanceof ApiError && err.code === "EMAIL_NOT_VERIFIED") setVerifying(String(err.details.email ?? email.trim().toLowerCase()));
+      else if (err instanceof ApiError && err.code === "EMAIL_NOT_VERIFIED") {
+        // sent: false when no fresh code went out (email not working, or the hourly limit): the code screen says why
+        setVerifyNotice(err.details.sent === false ? err.message : null);
+        setVerifying(String(err.details.email ?? email.trim().toLowerCase()));
+      }
       else setError(message(err));
     } finally { setBusy(false); }
   };
@@ -345,7 +404,7 @@ export function Login() {
   );
   const done = () => void reload().then(() => navigate(next));
   if (phoneStep) return <AuthPage side={side}><VerifyPhone step={phoneStep} onDone={done} /></AuthPage>;
-  if (verifying) return <AuthPage side={side}><VerifyCode email={verifying} onDone={done} onPhone={setPhoneStep} /></AuthPage>;
+  if (verifying) return <AuthPage side={side}><VerifyCode email={verifying} notice={verifyNotice} password={password} onDone={done} onPhone={setPhoneStep} /></AuthPage>;
   if (withCode && checks?.otp) return <AuthPage side={side}><CodeSignIn onDone={done} onPassword={() => setWithCode(false)} /></AuthPage>;
   return (
     <AuthPage side={side}>

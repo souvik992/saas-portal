@@ -97,6 +97,8 @@ export const account = {
     api<{ email: string; verify: boolean }>("POST", "/v1/account/signup", b),
   verify: (email: string, code: string) => api<{ ok: true }>("POST", "/v1/account/verify", { email, code }),
   resend: (email: string) => api<{ ok: true }>("POST", "/v1/account/resend", { email }),
+  /** Before the email is confirmed: correct it (the password proves the account); a new code goes to the new address. */
+  changeEmail: (email: string, password: string, newEmail: string) => api<{ email: string }>("POST", "/v1/account/change-email", { email, password, newEmail }),
   login: (email: string, password: string, captcha?: CaptchaAnswer) => api<{ ok: true }>("POST", "/v1/account/login", { email, password, ...captcha }),
   logout: () => api<{ ok: true }>("POST", "/v1/account/logout"),
   me: () => api<Me>("GET", "/v1/account/me"),
