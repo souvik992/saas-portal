@@ -210,7 +210,7 @@ def demo_form(p):
             '<button class="btn btn-p" type="submit">Request demo</button>'
             f'<noscript><p class="mc" style="font-size:.8125rem">This form needs JavaScript. You can also email these details to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript></form>'
             f'<div class="dm-ok" role="status" hidden><span class="ti">{ico("check", "i5")}</span><h2>Request received</h2>'
-            '<p>Thanks! Our team will contact you shortly.</p></div>')
+            '<p>Thanks! Our team will contact you shortly.</p><p class="dm-n" hidden></p></div>')
 
 
 DEMO_DIALOG = ('<dialog id="demo" class="dlg" aria-labelledby="demo-t"><div class="dlg-b">'
@@ -228,7 +228,8 @@ DEMO_JS = ("(()=>{const d=document.getElementById('demo');"
            "document.querySelectorAll('form.dm').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();"
            "const b=f.querySelector('[type=submit]'),er=f.querySelector('.er');let m='';er.hidden=true;b.disabled=true;b.textContent='Sending…';"
            "try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});"
-           "if(r.ok){f.reset();f.hidden=true;f.nextElementSibling.hidden=false}"
+           "if(r.ok){const j=await r.json().catch(()=>null),ok=f.nextElementSibling,n=ok.querySelector('.dm-n');f.reset();f.hidden=true;"
+           "if(n){n.textContent=j&&j.ticket?'Your request number is #'+j.ticket+'. Quote it when you call or write to us.':'';n.hidden=!n.textContent}ok.hidden=false}"
            "else{const j=await r.json().catch(()=>null);m=j&&j.error&&j.error.message||''}}catch(x){}"
            "if(!f.hidden){er.textContent=(m?m+'. ':'Something went wrong. ')+'Please try again, or email " + EMAIL + ".';er.hidden=false}"
            "b.disabled=false;b.textContent='Request demo'}))})();")

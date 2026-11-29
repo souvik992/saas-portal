@@ -229,6 +229,7 @@ a.cd:hover h3{color:var(--p)}
 .dm-ok{text-align:center;padding:1.5rem 0}
 .dm-ok .ti{margin:0 auto;width:3rem;height:3rem;display:grid;place-items:center;border-radius:999px;background:var(--p-soft);color:var(--p)}
 .dm-ok h2{font-family:var(--disp);font-size:1.5rem;margin:1rem 0 .5rem}
+.dm-ok .dm-n{font-weight:700;margin-top:.5rem}
 .dm-ok p{color:var(--mut);margin:0}
 .dlg{margin:auto;padding:0;border:0;border-radius:1rem;width:min(32rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);background:var(--card);color:var(--fg);box-shadow:var(--sh-f)}
 .dlg::backdrop{background:rgba(10,19,38,.6)}
