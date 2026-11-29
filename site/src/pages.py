@@ -5,11 +5,13 @@ from kit import PORTAL, EMAIL, SITE, demo_form, UPDATED, ico, check_list, cards,
 from products import P
 
 PLANS = [
-    ("Base", 10800, "More PCs, and we set it up and train your team.", False, None,
-     ["More billing PCs, captain phones and kitchen screens", "Online installation and training", "Support by ticket and email"]),
-    ("Growth", 18000, "For busier floors, kitchens and online orders.", True, "Base",
-     ["Captain app, kitchen display and Table QR on every device you need", "ODS: website, app, Swiggy and Zomato orders on one screen", "Installation and training: 1 visit"]),
-    ("Scale", 27000, "For high-volume outlets that want us on site.", False, "Growth",
+    # matched to Petpooja's Base, Growth and Scale (petpooja.com/pricing, Nov 2026) at half their price (2026-11-29)
+    ("Base", 6000, "Everything to run one restaurant, on as many PCs as you need.", False, None,
+     ["Unlimited billing PCs and owners", "No limit on yearly sales", "Purchases and recipe-based stock", "More kitchen stations",
+      "Bills on WhatsApp", "Online installation and training", "Support by ticket and email"]),
+    ("Growth", 10000, "For busier floors and kitchens.", True, "Base",
+     ["Captain app for waiters", "Kitchen display (KDS)", "Table QR ordering and waiter calling", "Installation and training: 1 visit"]),
+    ("Scale", 15000, "For high-volume outlets that want us on site.", False, "Growth",
      ["Installation and training: 2 visits", "Priority support"]),
 ]
 def rupees(n):
@@ -61,30 +63,35 @@ def build(simple, write):
 
     # ---------- Pricing ----------
     cardsh = ('<div class="pp"><span class="bdg" style="background:var(--ok)">Free forever</span><h3>Free</h3>'
-              '<p class="mc mt2">Every feature on one billing PC, for as long as you use it.</p>'
+              '<p class="mc mt2">One billing PC, for businesses billing up to ₹12 lakh a year.</p>'
               '<p class="pr-a">₹0 <small>/ outlet / year</small></p>'
-              + check_list(["Fine Dine (DinePOS) or QSR (quickPOS)", "GST billing, KOT and UPI, works offline", "Kitchen display and captain app (1 each)",
-                            "Table QR, website, app, Swiggy and Zomato orders", "Stock, recipes, reports and backups", "No limit on bills, menu items or sales",
-                            "Help centre and email support"])
+              + check_list(["Fine Dine (DinePOS) or QSR (quickPOS)", "GST billing, KOT and UPI, works offline", "Tables and floor plan (Fine Dine)",
+                            "Website, app, Swiggy and Zomato orders", "Stock, reports and backups", "No limit on bills or menu items",
+                            "One owner, any number of staff", "Help centre and email support"])
               + f'<a class="btn btn-o" href="{PORTAL}/register">Sign up free</a></div>')
     for name, price, about, pop, prev, feats in PLANS:
         lead_ = [f"<strong>Everything in {prev or 'Free'}, plus:</strong>"]
         cardsh += (f'<div class="pp{" pop" if pop else ""}">' + ('<span class="bdg">Most popular</span>' if pop else "")
                    + f'<h3>{name}</h3><p class="mc mt2">{about}</p><p class="pr-a">{rupees(price)} <small>/ outlet / year + GST</small></p>'
                    + check_list(lead_ + feats) + f'<a class="btn {"btn-p" if pop else "btn-o"}" href="{PORTAL}/register">Start free</a></div>')
-    rows = [("Price per outlet per year", "₹0", "₹10,800", "₹18,000", "₹27,000"), ("Billing PCs", "1", "More, as you need", "More, as you need", "More, as you need"),
-            ("Fine Dine or QSR POS, works offline", "✓", "✓", "✓", "✓"), ("GST billing, UPI, stock, recipes, reports", "✓", "✓", "✓", "✓"),
-            ("Automatic and online backups", "✓", "✓", "✓", "✓"), ("Captain app", "1 phone", "More phones", "More phones", "More phones"), ("Kitchen display", "1 screen", "More screens", "More screens", "More screens"),
-            ("Table QR ordering and waiter calling", "✓", "✓", "✓", "✓"), ("ODS: website, app, Swiggy and Zomato orders", "✓", "✓", "✓", "✓"),
+    rows = [("Price per outlet per year", "₹0", "₹6,000", "₹10,000", "₹15,000"), ("Yearly sales", "Up to ₹12 lakh", "No limit", "No limit", "No limit"),
+            ("Billing PCs", "1", "More, as you need", "More, as you need", "More, as you need"),
+            ("Fine Dine or QSR POS, works offline", "✓", "✓", "✓", "✓"), ("GST billing, UPI, KOT, stock, reports", "✓", "✓", "✓", "✓"),
+            ("Tables and floor plan (Fine Dine)", "✓", "✓", "✓", "✓"), ("Website, app, Swiggy and Zomato orders", "✓", "✓", "✓", "✓"),
+            ("Automatic and online backups", "✓", "✓", "✓", "✓"), ("Billing PCs and owners", "1", "Unlimited", "Unlimited", "Unlimited"),
+            ("Kitchen stations", "1", "More", "More", "More"), ("Purchases and recipe-based stock", "–", "✓", "✓", "✓"),
+            ("Bills on WhatsApp", "–", "✓", "✓", "✓"), ("Captain app", "–", "–", "✓", "✓"), ("Kitchen display", "–", "–", "✓", "✓"),
+            ("Table QR ordering and waiter calling", "–", "–", "✓", "✓"),
             ("Installation and training", "Self-service", "Online", "1 visit", "2 visits"), ("Support", "Help centre and email", "Ticket and email", "Ticket and email", "Priority")]
     table = ('<div class="tb"><table><thead><tr><th>What is included</th><th>Free</th><th>Base</th><th>Growth</th><th>Scale</th></tr></thead><tbody>'
              + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>" for a, b, c, d, e in rows) + "</tbody></table></div>")
-    pfaq = [("Is there a free plan?", f'Yes. The Free plan costs ₹0 for as long as you use it: every feature on one billing PC, with no limit on bills, menu items or sales. Everyone starts with a 30-day trial and then stays on the Free plan by itself. <a href="/free-restaurant-pos/">About the free restaurant POS</a>.'),
+    pfaq = [("Is there a free plan?", f'Yes. The Free plan costs ₹0 for businesses billing up to ₹12 lakh a year: GST billing, KOTs, tables, stock, reports and Swiggy and Zomato orders on one billing PC, with no limit on bills or menu items. Everyone starts with a 30-day trial of every feature and then moves to the Free plan by itself. <a href="/free-restaurant-pos/">About the free restaurant POS</a>.'),
+            ("What does the Free plan leave out?", 'The captain app, kitchen display, more than one kitchen station, Table QR, bills on WhatsApp, purchases and recipe-based stock, a second owner and more PCs come with the paid plans. What you set up during the trial keeps working.'),
             ("Is there a free trial?", f'Yes, 30 days with no card. <a href="{PORTAL}/register">Create an account</a>, download the POS and start billing; after the trial you keep the Free plan.'),
             ("Is the price per outlet?", "Yes. Prices are per outlet, per year, before GST."),
             ("Are there setup fees?", "No setup fees. Online installation and training are included in every plan; Growth and Scale include visits."),
             ("Can I change plans later?", f'Yes. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> or open a ticket in the customer portal.'),
-            ("How does POSINEXT pricing compare with Petpooja?", 'Our yearly prices are set 10% below Petpooja\'s published rate card. See <a href="/compare/petpooja-alternative/">POSINEXT vs Petpooja</a>.'),
+            ("How does POSINEXT pricing compare with Petpooja?", 'Our Base, Growth and Scale plans match Petpooja\'s plans of the same name at half their published yearly price. See <a href="/compare/petpooja-alternative/">POSINEXT vs Petpooja</a>.'),
             ("What do the own app and website cost?", 'The ordering website and branded app are quoted for your setup. <a href="/book-a-demo/">Book a demo</a> for a written quote.')]
     fq, fq_schema = faq_section(pfaq, "Pricing FAQ")
     offers = {"@type": "Product", "name": "POSINEXT Restaurant POS", "brand": {"@type": "Brand", "name": "POSINEXT"},
@@ -94,15 +101,16 @@ def build(simple, write):
                           "availability": "https://schema.org/InStock",
                           "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(pr), "priceCurrency": "INR",
                                                  "unitText": "outlet per year", "valueAddedTaxIncluded": False}} for n, pr, *_ in PLANS]}
-    simple("/pricing/", "Restaurant POS Pricing in India: Free Plan, Paid from ₹10,800 | POSINEXT",
-           "POSINEXT restaurant POS pricing: a Free plan with every feature on one PC, then Base ₹10,800, Growth ₹18,000 and Scale ₹27,000 per outlet per year plus GST. 10% below Petpooja.",
-           "Pricing", "Start free. Pay only to grow.", "A Free plan with every feature on one PC, and three paid plans for more PCs, setup and support. Paid prices are set 10% below Petpooja's published rate card.",
+    simple("/pricing/", "Restaurant POS Pricing in India: Free Plan, Paid from ₹6,000 | POSINEXT",
+           "POSINEXT restaurant POS pricing: a Free plan on one PC for businesses up to ₹12 lakh a year, then Base ₹6,000, Growth ₹10,000 and Scale ₹15,000 per outlet per year plus GST. Half Petpooja's price.",
+           "Pricing", "Start free. Pay only to grow.", "A Free plan on one PC for businesses up to ₹12 lakh a year, and three paid plans for more features, PCs, setup and support. Paid plans cost half of Petpooja's plans of the same name.",
            W(f'<div class="pg pg4">{cardsh}</div><p class="c mc mt8">Prices in Indian rupees, per outlet per year, before GST. <a class="pc" href="/free-restaurant-pos/">More about the free restaurant POS</a>.</p>')
            + W(sec_head("Compare plans", "What each plan includes") + table, "sec bs") + fq,
            [("Pricing", "/pricing/")], [offers, fq_schema], priority="0.9")
 
     # ---------- Changelog ----------
     log = [
+        ("2026-11-29", "Free plan, like the big names", ["The Free plan is now for businesses billing up to ₹12 lakh a year, on one billing PC: GST billing, KOTs, tables, stock, reports and Swiggy and Zomato orders.", "The captain app, kitchen display, more kitchen stations, Table QR, bills on WhatsApp, purchases, recipes and more owners move to the paid plans."]),
         ("2026-11-22", "Free plan", ["A Free plan for Fine Dine and QSR: every feature on one billing PC, no limit on bills, menu items or sales, at no cost.", "After the 30-day trial the POS moves to the Free plan by itself instead of locking."]),
         ("2026-11-12", "PosiNext Cloud", ["DinePOS Cloud and the Tiffin order hub merged into one service, PosiNext Cloud, for both products."]),
         ("2026-11-10", "Never miss an online order", ["The online-order chime now repeats every 3 seconds on every screen until no order is waiting.", "The customer's order note prints on the KOT.", "Preparation clock and late alarm on accepted online orders.", "Print alarm on every screen when a ticket could not print, with retry.", "Captain app for Android available as a download in the customer portal.", "DinePOS Server starts quietly in the tray."]),
@@ -123,7 +131,7 @@ def build(simple, write):
     # ---------- Compare: Petpooja alternative ----------
     ptable = ('<div class="tb"><table><thead><tr><th>Plan level</th><th>Petpooja (published yearly price)</th><th>POSINEXT</th><th>You save</th></tr></thead><tbody>'
               + "".join(f"<tr><td>{n}</td><td>{rupees(a)}</td><td><strong>{rupees(b)}</strong></td><td>{rupees(a - b)}</td></tr>"
-                        for n, a, b in [("Core / Base", 12000, 10800), ("Growth", 20000, 18000), ("Scale", 30000, 27000)])
+                        for n, a, b in [("Base", 12000, 6000), ("Growth", 20000, 10000), ("Scale", 30000, 15000)])
               + "</tbody></table></div>")
     cmp_html = (f"<h2>Prices side by side</h2><p>Per outlet, per year, before GST. Petpooja's prices are from its published rate card (petpooja.com/pricing, November 2026); check their site for current prices.</p>{ptable}"
                 "<h2>What you get with POSINEXT</h2><ul>"
@@ -137,13 +145,13 @@ def build(simple, write):
                 "<li>Upload it to POSINEXT with the CSV menu template (recipes too).</li><li>Run POSINEXT alongside your old POS during the free trial.</li>"
                 "<li>Connect Swiggy and Zomato and switch over on a quiet day.</li></ol>"
                 '<p class="note">Petpooja is a trademark of its owner. POSINEXT is not affiliated with Petpooja. This page compares published prices only; confirm features that matter to you with each vendor.</p>')
-    cfaq = [("Is POSINEXT cheaper than Petpooja?", "Yes. POSINEXT's yearly prices are 10% below Petpooja's published rate card at each plan level: ₹10,800, ₹18,000 and ₹27,000 per outlet per year plus GST."),
+    cfaq = [("Is POSINEXT cheaper than Petpooja?", "Yes. POSINEXT's Base, Growth and Scale plans cost half of Petpooja's published yearly prices for the plans of the same name: ₹6,000, ₹10,000 and ₹15,000 per outlet per year plus GST. POSINEXT also has a Free plan."),
             ("Can I move my menu from Petpooja to POSINEXT?", "Yes. Export your menu as a spreadsheet, fit it to the POSINEXT CSV template and upload it; we help during onboarding."),
             ("Does POSINEXT work offline like a desktop POS?", "Yes. The POS runs on your Windows PC and bills without the internet; online orders and backups catch up when the connection returns.")]
     fq, fq_schema = faq_section(cfaq, "Switching FAQ")
-    simple("/compare/petpooja-alternative/", "Petpooja Alternative: POSINEXT Restaurant POS, 10% Lower Price",
-           "Looking for a Petpooja alternative? POSINEXT costs 10% less than Petpooja's published prices, works offline and has Swiggy & Zomato built in. Free trial.",
-           "Compare", "A Petpooja alternative that costs 10% less", "POSINEXT gives Indian restaurants offline-first billing, KOTs, Table QR, a captain app and Swiggy &amp; Zomato orders at prices set 10% below Petpooja's published rate card.",
+    simple("/compare/petpooja-alternative/", "Petpooja Alternative: POSINEXT Restaurant POS at Half the Price",
+           "Looking for a Petpooja alternative? POSINEXT's plans cost half of Petpooja's published prices, work offline and have Swiggy & Zomato built in. Free plan.",
+           "Compare", "A Petpooja alternative at half the price", "POSINEXT gives Indian restaurants offline-first billing, KOTs, Table QR, a captain app and Swiggy &amp; Zomato orders, with Base, Growth and Scale plans at half of Petpooja's published prices.",
            prose(cmp_html) + fq, [("Compare", "/compare/petpooja-alternative/"), ("Petpooja alternative", "/compare/petpooja-alternative/")],
            [fq_schema], ctas=[("Start free trial", PORTAL + "/register"), ("Book a Demo", "/book-a-demo/")], priority="0.8")
 
@@ -319,7 +327,7 @@ def extras(write, built):
     strip = lambda s: plain(re.sub(r"<[^>]+>", "", s))
     lines = ["# POSINEXT", "",
              "> POSINEXT is restaurant POS software for fine dine restaurants, quick service restaurants (QSR), cafés and cloud kitchens in India: GST billing, KOTs, table management, Table QR ordering, a captain app, kitchen display, online ordering website, app ordering, Swiggy and Zomato integration, inventory and reports. It runs on Windows at the outlet and works offline.", "",
-             "Prices: Free plan ₹0 (every feature on one billing PC, no limits on bills or menu items, for as long as you use it); Base ₹10,800, Growth ₹18,000, Scale ₹27,000 per outlet per year plus GST (10% below Petpooja's published prices). 30-day trial first, no setup fees.", "",
+             "Prices: Free plan ₹0 (one billing PC, for businesses billing up to ₹12 lakh a year: GST billing, KOTs, tables, stock, reports, Swiggy and Zomato; no limits on bills or menu items); Base ₹6,000, Growth ₹10,000, Scale ₹15,000 per outlet per year plus GST (half of Petpooja's published prices for the plans of the same name). 30-day trial first, no setup fees.", "",
              "## Products", ""] + [f'- [{plain(p["name"])}]({SITE}/{p["slug"]}/): {strip(p["lead"])}' for p in P] + [
              "", "## Pages", "",
              f"- [Features]({SITE}/features/)", f"- [Pricing]({SITE}/pricing/)", f"- [POSINEXT vs Petpooja]({SITE}/compare/petpooja-alternative/)",

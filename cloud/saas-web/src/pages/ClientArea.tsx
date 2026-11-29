@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { account, ApiError, downloadHref, support, type Download, type Licence, type Me, type ProductCode, type SignIn } from "../api";
 import { Notice } from "../components/Layout";
 import { deviceName, formatSize, toggleProduct } from "../forms";
-import { FREE_PLAN, PLANS, rupees } from "../plans";
+import { FREE_PLAN, FREE_SALES_LIMIT_PAISE, PLANS, rupees } from "../plans";
 import { PRODUCT_ORDER, productCopy } from "../products";
 import { Link, navigate, useLocation } from "../router";
 import { useSession } from "../session";
@@ -121,8 +121,8 @@ function LicenceCard({ licences, products }: { licences: Licence[] | null; produ
       <div className="trial">
         <p className="label">Free plan</p>
         <p className="big">Active</p>
-        <p className="note">Every feature on one PC, at no cost · renews on its own while your PC is online</p>
-        <Link to="/app/plans" className="btn btn-primary">More PCs and support <ArrowRight size={16} /></Link>
+        <p className="note">One PC, at no cost, for businesses billing up to ₹12 lakh a year · renews on its own while your PC is online</p>
+        <Link to="/app/plans" className="btn btn-primary">More features and PCs <ArrowRight size={16} /></Link>
       </div>
     );
   }
@@ -141,7 +141,7 @@ function LicenceCard({ licences, products }: { licences: Licence[] | null; produ
       <div className="trial">
         <p className="label">Free trial</p>
         <p className="big">{TRIAL_DAYS} days</p>
-        <p className="note">Starts when you sign in inside the app on your outlet&rsquo;s PC. Then the Free plan: every feature on one PC, at no cost.</p>
+        <p className="note">Starts when you sign in inside the app on your outlet&rsquo;s PC. Then the Free plan: one PC, at no cost, for businesses billing up to ₹12 lakh a year.</p>
         <Link to="/app/downloads" className="btn btn-primary">Download the app <ArrowRight size={16} /></Link>
       </div>
     );
@@ -154,7 +154,7 @@ function LicenceCard({ licences, products }: { licences: Licence[] | null; produ
       <div className="bar" role="progressbar" aria-label="Trial days left" aria-valuemin={0} aria-valuemax={TRIAL_DAYS} aria-valuenow={left}>
         <span style={{ width: `${Math.min(100, Math.round((left / TRIAL_DAYS) * 100))}%` }} />
       </div>
-      <p className="note">{s.kind === "ended" ? "Choose a plan to keep billing." : "Then the Free plan keeps every feature on one PC, at no cost."}</p>
+      <p className="note">{s.kind === "ended" ? "Choose a plan to keep billing." : "Then the Free plan keeps billing on one PC, at no cost, for businesses up to ₹12 lakh a year."}</p>
       <Link to="/app/plans" className="btn btn-primary">{s.kind === "ended" ? "Choose a plan" : "See the plans"} <ArrowRight size={16} /></Link>
     </div>
   );
@@ -505,10 +505,26 @@ function SignedInDevices() {
   );
 }
 
+/** The account's sales of the last 12 months against the Free plan's limit (what the POS sent PosiNext Cloud). */
+function FreeSales() {
+  const { data } = useData(() => account.licences());
+  const f = data?.freePlan;
+  if (!f) return null;
+  const lakh = (paise: number) => `₹${(paise / 100 / 1_00_000).toLocaleString("en-IN", { maximumFractionDigits: 2 })} lakh`;
+  const pct = Math.min(100, Math.round((f.salesPaise / f.limitPaise) * 100));
+  return (
+    <div className={`notice${f.eligible ? "" : " notice-error"}`} style={{ marginBottom: 16 }}>
+      <b>Your sales in the last 12 months: {lakh(f.salesPaise)}</b> of the Free plan&rsquo;s {lakh(f.limitPaise)} ({pct}%).{" "}
+      {f.eligible ? "Counted from the bills your POS sends PosiNext Cloud." : "That is above the Free plan's limit: your Free plan is not renewed. Choose a plan to keep billing."}
+    </div>
+  );
+}
+
 function PlansPage() {
   return (
     <AreaPage title="Plans and billing">
-      <p className="muted" style={{ marginBottom: 16 }}>After your {TRIAL_DAYS}-day trial you keep the Free plan: every feature on one PC, at no cost, renewed by itself. Paid plans add more PCs, setup and training, and support. Prices are per outlet, per year, plus GST.</p>
+      <p className="muted" style={{ marginBottom: 16 }}>After your {TRIAL_DAYS}-day trial of every feature you keep the Free plan: GST billing, KOTs, tables, stock, reports and Swiggy and Zomato on one PC, at no cost, for businesses billing up to {rupees(FREE_SALES_LIMIT_PAISE / 100 / 1_00_000)} lakh a year. Paid plans add the captain app, kitchen display, Table QR, WhatsApp bills, purchases and recipes, more PCs, setup and training, and support. Prices are per outlet, per year, plus GST.</p>
+      <FreeSales />
       <div className="plans">
         <section className="card plan">
           <div className="row"><h2>{FREE_PLAN.name}</h2><span className="pill pill-ok">Free forever</span></div>

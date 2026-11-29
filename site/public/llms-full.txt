@@ -2,7 +2,7 @@
 
 > POSINEXT is restaurant POS software for fine dine restaurants, quick service restaurants (QSR), cafés and cloud kitchens in India: GST billing, KOTs, table management, Table QR ordering, a captain app, kitchen display, online ordering website, app ordering, Swiggy and Zomato integration, inventory and reports. It runs on Windows at the outlet and works offline.
 
-Prices: Free plan ₹0 (every feature on one billing PC, no limits on bills or menu items, for as long as you use it); Base ₹10,800, Growth ₹18,000, Scale ₹27,000 per outlet per year plus GST (10% below Petpooja's published prices). 30-day trial first, no setup fees.
+Prices: Free plan ₹0 (one billing PC, for businesses billing up to ₹12 lakh a year: GST billing, KOTs, tables, stock, reports, Swiggy and Zomato; no limits on bills or menu items); Base ₹6,000, Growth ₹10,000, Scale ₹15,000 per outlet per year plus GST (half of Petpooja's published prices for the plans of the same name). 30-day trial first, no setup fees.
 
 ## Fine Dine — https://posinext.com/fine-dine-pos/
 
@@ -28,7 +28,7 @@ Q: Does it handle table reservations?
 A: Yes. Bookings hold their tables ahead of time, and a waitlist lets you seat walk-ins in order.
 
 Q: How much does the fine dine POS cost?
-A: The Free plan is ₹0 on one billing PC with every feature; paid plans for more PCs and support start at ₹10,800 per outlet per year plus GST. See pricing for what each plan includes.
+A: The Free plan is ₹0 on one billing PC, with tables, KOTs and GST billing, for businesses billing up to ₹12 lakh a year; paid plans for the captain app, kitchen display, more PCs and support start at ₹6,000 per outlet per year plus GST. See pricing for what each plan includes.
 
 ## QSR — https://posinext.com/qsr-pos/
 
@@ -54,7 +54,7 @@ Q: Which printers work?
 A: 58 mm and 80 mm thermal receipt printers by USB, LAN or Wi-Fi. A USB printer can be set up from the billing screen in one tap.
 
 Q: How much does it cost?
-A: Free on one billing PC with every feature (the Free plan). Paid plans for more PCs and support start at ₹10,800 per outlet per year plus GST. See pricing.
+A: Free on one billing PC for businesses billing up to ₹12 lakh a year (the Free plan). Paid plans for more features, PCs and support start at ₹6,000 per outlet per year plus GST. See pricing.
 
 ## Table QR — https://posinext.com/table-qr-ordering/
 
@@ -80,7 +80,7 @@ Q: How do guests pay?
 A: Guests see their running bill and can pay by UPI; the cashier confirms the payment. They can also pay at the counter as usual.
 
 Q: What does Table QR cost?
-A: Table QR ordering and waiter calling are included in the Growth plan, ₹18,000 per outlet per year plus GST. See pricing.
+A: Table QR ordering and waiter calling are included in the Growth plan, ₹10,000 per outlet per year plus GST. See pricing.
 
 ## Captain App — https://posinext.com/captain-app/
 
@@ -126,7 +126,7 @@ Q: Do I need someone watching the tablets?
 A: No. Orders can be accepted automatically and their KOTs print straight away; a chime repeats until every order is handled.
 
 Q: What does it cost?
-A: Online orders on one screen (ODS) are part of the Growth plan, ₹18,000 per outlet per year plus GST. See pricing.
+A: Online orders on one screen (ODS) are in every plan, the Free plan too. See pricing.
 
 ## Food Delivery App — https://posinext.com/food-delivery-app/
 
@@ -224,13 +224,13 @@ Q: Does the menu sync to Swiggy and Zomato?
 A: Your POS menu is published to the platforms from POSINEXT, and orders are billed at the channel's price.
 
 Q: What does it cost?
-A: Swiggy and Zomato orders on one screen (ODS) are part of the Growth plan, ₹18,000 per outlet per year plus GST. See pricing.
+A: Swiggy and Zomato orders on one screen (ODS) are in every plan, the Free plan too. See pricing.
 
 ## Plans
 
-- Base: ₹10,800 per outlet per year plus GST. More PCs, and we set it up and train your team. Includes: More billing PCs, captain phones and kitchen screens; Online installation and training; Support by ticket and email.
-- Growth: ₹18,000 per outlet per year plus GST. For busier floors, kitchens and online orders. Includes: Captain app, kitchen display and Table QR on every device you need; ODS: website, app, Swiggy and Zomato orders on one screen; Installation and training: 1 visit.
-- Scale: ₹27,000 per outlet per year plus GST. For high-volume outlets that want us on site. Includes: Installation and training: 2 visits; Priority support.
+- Base: ₹6,000 per outlet per year plus GST. Everything to run one restaurant, on as many PCs as you need. Includes: Unlimited billing PCs and owners; No limit on yearly sales; Purchases and recipe-based stock; More kitchen stations; Bills on WhatsApp; Online installation and training; Support by ticket and email.
+- Growth: ₹10,000 per outlet per year plus GST. For busier floors and kitchens. Includes: Captain app for waiters; Kitchen display (KDS); Table QR ordering and waiter calling; Installation and training: 1 visit.
+- Scale: ₹15,000 per outlet per year plus GST. For high-volume outlets that want us on site. Includes: Installation and training: 2 visits; Priority support.
 
 ## Guides
 

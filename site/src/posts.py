@@ -45,7 +45,7 @@ POSTS = [
 <tr><td>Manager PIN and audit log?</td><td>Less leakage</td></tr><tr><td>Published price per outlet?</td><td>No surprises</td></tr>
 <tr><td>Free trial on your hardware?</td><td>Proof before you pay</td></tr></tbody></table></div>""",
      [("What is the best restaurant POS software in India?", "The best POS is the one that fits your service style and keeps billing offline. Test offline billing, GST bills, station-wise KOTs, Swiggy and Zomato integration, leakage controls and pricing on your own counter during a free trial."),
-      ("How much does restaurant POS software cost in India?", "Yearly plans for established restaurant POS software in India commonly cost ₹10,000 to ₹30,000 per outlet. POSINEXT plans are ₹10,800, ₹18,000 and ₹27,000 per outlet per year plus GST."),
+      ("How much does restaurant POS software cost in India?", "Yearly plans for established restaurant POS software in India commonly cost ₹10,000 to ₹30,000 per outlet. POSINEXT has a Free plan, and paid plans of ₹6,000, ₹10,000 and ₹15,000 per outlet per year plus GST."),
       ("Do I need a cloud POS or a desktop POS?", "The safest choice is a POS that bills on the outlet's own PC (works offline) and uses the cloud for online orders, backups and remote access.")]),
 
     ("gst-on-restaurant-bills-india",

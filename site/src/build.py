@@ -46,7 +46,7 @@ def platform_strip():
 HOME_FAQ = [
     ("What is POSINEXT?", "POSINEXT is restaurant POS software made for India: billing, KOTs, table management, Table QR ordering, a captain app, kitchen display, online ordering (website, app, Swiggy and Zomato) and reports, for fine dine restaurants, QSRs, cafés and cloud kitchens."),
     ("Does POSINEXT work without internet?", "Yes. The POS runs on your outlet's Windows PC, so billing, KOTs, the captain app and kitchen screens keep working on your local network when the internet is down. Online orders and backups catch up when it is back."),
-    ("How much does POSINEXT cost?", 'The Free plan is ₹0: every feature on one billing PC, for as long as you use it. Paid plans for more PCs, setup and support are ₹10,800, ₹18,000 and ₹27,000 per outlet per year plus GST. See <a href="/pricing/">pricing</a>.'),
+    ("How much does POSINEXT cost?", 'The Free plan is ₹0 on one billing PC for businesses billing up to ₹12 lakh a year. Paid plans for more features, PCs, setup and support are ₹6,000, ₹10,000 and ₹15,000 per outlet per year plus GST. See <a href="/pricing/">pricing</a>.'),
     ("Is there a free restaurant POS?", f'Yes. <a href="{PORTAL}/register">Sign up free</a>, download the POS and start billing: 30 days of trial, then the <a href="/free-restaurant-pos/">Free plan</a> with no limit on bills or menu items, no card needed.'),
     ("Does POSINEXT integrate with Swiggy and Zomato?", 'Yes. Swiggy and Zomato orders arrive in the POS, are accepted automatically and print as KOTs. See <a href="/swiggy-zomato-integration/">Swiggy &amp; Zomato integration</a>.'),
     ("What hardware do I need?", 'A Windows 10 or 11 PC and a 58 or 80 mm thermal printer. Captains use Android phones; kitchen screens can be any PC or screen on the network. See the <a href="/docs/">documentation</a>.'),
@@ -58,7 +58,7 @@ def home():
             f'<h1>The POS built for <span class="pc">modern restaurants</span></h1>'
             f'<p class="lead">From dine-in to delivery, POSINEXT connects every touchpoint — POS, Table QR, Captain App, Cloud Kitchen and your own delivery channels — in one unified platform.</p>'
             + btns(("Book a Demo", "/book-a-demo/"), ("Explore products", "#products"))
-            + ticks(["Free plan, every feature", "No setup fees", "Works offline"])
+            + ticks(["Free plan on 1 PC", "No setup fees", "Works offline"])
             + f'</div><div class="rel"><div class="fr"><div class="dots"><i></i><i></i><i></i></div>'
             f'{img("core-pos", "POSINEXT restaurant POS dashboard showing live tables and an open order", eager=True)}</div>'
             f'<div class="fl fl-h"><span class="ib">{ico("trend")}</span><div><small>Revenue today</small><b>₹1,84,250 <em>↑ 18%</em></b></div></div></div></div></section>')
