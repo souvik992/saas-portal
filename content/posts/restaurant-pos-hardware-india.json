@@ -1,0 +1,28 @@
+{
+  "slug": "restaurant-pos-hardware-india",
+  "title": "Restaurant POS hardware in India: billing and printer checklist",
+  "description": "Choose restaurant POS hardware in India with a practical checklist for billing computers, receipt printers, kitchen stations, power backup and testing.",
+  "published_on": "2026-11-29",
+  "status": "published",
+  "category": "Restaurant POS",
+  "body_html": "<p>A restaurant POS does not necessarily require a dedicated billing machine. Start with a supported computer, a reliable kitchen handoff and a receipt printer if needed. Confirm compatibility before purchasing equipment.</p><h2>Hardware checklist</h2><table><thead><tr><th>Equipment</th><th>What to check</th></tr></thead><tbody><tr><td>Billing computer</td><td>Supported operating system, storage, ports and performance during a rush.</td></tr><tr><td>Receipt printer</td><td>Driver, paper width, interface and sample invoice.</td></tr><tr><td>Kitchen printer or display</td><td>Order routing, amendments and recovery after disconnection.</td></tr><tr><td>Cash drawer</td><td>Connection compatibility and controlled access.</td></tr><tr><td>Router and UPS</td><td>Network coverage, load and safe shutdown.</td></tr></tbody></table><h2>Plan the counter and kitchen connection</h2><p>The billing terminal sends the customer receipt to the counter and preparation instructions to the kitchen. Keep these two outputs distinct. For a café, a single preparation station may be sufficient; a larger restaurant may need separate routing for drinks and food. Ask the vendor to demonstrate the exact arrangement.</p><h2>Can you reuse existing equipment?</h2><p>Record the model number, connection type and operating system of each device. If you are switching from Petpooja or another POS, do not assume the existing printer will work automatically. Request a compatibility test using the actual printer and computer before buying a replacement.</p><h2>Budget worksheet</h2><p>For illustration only, assume you reuse a computer and receive quotes of ₹6,000 for a printer, ₹4,000 for a UPS and ₹1,000 for cables and paper. The hardware subtotal is ₹11,000 before applicable taxes, installation and software. These are hypothetical figures, not market prices. Compare quotes including warranty, service and consumables.</p><h2>Acceptance tests before opening</h2><ol><li>Print an invoice with long item names, discounts and applicable tax details.</li><li>Send orders to the correct kitchen station and amend one order.</li><li>Disconnect and reconnect the printer; check for missing or duplicate tickets.</li><li>Test internet loss and recovery with the vendor's documented offline procedure.</li><li>Run a mock rush with your actual menu and reconcile cash and digital payments.</li></ol><h2>Evaluate the software before buying hardware</h2><p>Read our <a href=\"/blog/how-to-choose-restaurant-pos-software-india/\">restaurant POS selection guide</a> and <a href=\"/blog/gst-on-restaurant-bills-india/\">restaurant GST billing guide</a>. Compare your needs with <a href=\"/qsr-pos/\">QSR POS</a> or <a href=\"/fine-dine-pos/\">fine dining POS</a>. <a href=\"https://portal.posinext.com/register\">Register for PosiNext</a> and confirm current trial terms and hardware compatibility before committing.</p>",
+  "faqs": [
+    {
+      "question": "Do I need a dedicated billing machine?",
+      "answer": "Not necessarily. A supported existing computer may work if it passes the vendor's compatibility and service tests."
+    },
+    {
+      "question": "Can I reuse a Petpooja printer?",
+      "answer": "Possibly. Check the exact model, interface and driver with the new POS vendor."
+    },
+    {
+      "question": "Do I need a kitchen printer?",
+      "answer": "It depends on your preparation workflow and whether a supported kitchen display is available."
+    },
+    {
+      "question": "How much does restaurant POS hardware cost?",
+      "answer": "Obtain itemised quotes for your actual equipment, installation, taxes and support; costs vary by setup."
+    }
+  ],
+  "image_alt": "Billing terminal connected to a receipt printer, kitchen station and power backup"
+}
