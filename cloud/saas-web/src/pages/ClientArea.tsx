@@ -4,7 +4,8 @@ import {
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { account, ApiError, downloadHref, support, type Download, type Licence, type Me, type ProductCode, type SignIn } from "../api";
 import { Notice } from "../components/Layout";
-import { deviceName, formatSize, toggleProduct } from "../forms";
+import { checkNewPassword, deviceName, formatSize, toggleProduct } from "../forms";
+import { PasswordRules } from "./Auth";
 import { FREE_PLAN, FREE_SALES_LIMIT_PAISE, PLANS, rupees } from "../plans";
 import { PRODUCT_ORDER, productCopy } from "../products";
 import { Link, navigate, useLocation } from "../router";
@@ -428,7 +429,8 @@ function AccountPage({ me }: { me: Me }) {
   };
   const changePw = async (e: FormEvent) => {
     e.preventDefault();
-    if (pw.next.length < 8) { setPwMsg({ kind: "error", text: "The new password needs at least 8 characters." }); return; }
+    const weak = checkNewPassword(pw.next);
+    if (weak) { setPwMsg({ kind: "error", text: `New password: ${weak}` }); return; }
     try { await account.changePassword(pw.current, pw.next); setPw({ current: "", next: "" }); setPwMsg({ kind: "ok", text: "Password changed. Other sign-ins were ended." }); } catch (err) { setPwMsg({ kind: "error", text: err instanceof ApiError ? err.message : "Could not change it." }); }
   };
   return (
@@ -462,7 +464,7 @@ function AccountPage({ me }: { me: Me }) {
           {pwMsg ? <Notice kind={pwMsg.kind}>{pwMsg.text}</Notice> : null}
           <div className="grid-2">
             <label className="field"><span>Current password</span><input className="input" type="password" autoComplete="current-password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} /></label>
-            <label className="field"><span>New password</span><input className="input" type="password" autoComplete="new-password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} /></label>
+            <label className="field"><span>New password</span><input className="input" type="password" autoComplete="new-password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} /><PasswordRules password={pw.next} /></label>
           </div>
           <div><button className="btn">Change password</button></div>
         </form>

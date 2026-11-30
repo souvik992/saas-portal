@@ -34,6 +34,22 @@ export function mobileDigits(value: string): string {
 export const NOT_TESTING = "😠 This is not your testing environment.";
 const looksLikeTest = (v: string) => /test/i.test(v);
 
+/** What a new password needs (sign-up, reset, change). Sign-in does not check these: older passwords stay valid. */
+export const PASSWORD_RULES: ReadonlyArray<{ label: string; ok: (p: string) => boolean }> = [
+  { label: "At least 8 characters", ok: (p) => p.length >= 8 },
+  { label: "A capital letter (A-Z)", ok: (p) => /[A-Z]/.test(p) },
+  { label: "A symbol, like ! @ # $ % & * -", ok: (p) => /[^A-Za-z0-9\s]/.test(p) },
+];
+
+/** The first thing a new password is missing, or null when it is good. */
+export function checkNewPassword(p: string): string | null {
+  if (p.length < 8) return "At least 8 characters.";
+  if (p.length > 200) return "At most 200 characters.";
+  if (!/[A-Z]/.test(p)) return "Add a capital letter (A-Z).";
+  if (!/[^A-Za-z0-9\s]/.test(p)) return "Add a symbol, like ! @ # $ % & * -";
+  return null;
+}
+
 export function checkSignup(f: SignupForm): FieldErrors {
   const e: FieldErrors = {};
   if (f.products.length === 0) e.products = "Choose QSR, Fine Dine or both.";
@@ -44,9 +60,8 @@ export function checkSignup(f: SignupForm): FieldErrors {
   if (looksLikeTest(f.email)) e.email = NOT_TESTING;
   else if (!EMAIL.test(f.email.trim())) e.email = "Enter a valid email address.";
   if (!isMobile(f.phone)) e.phone = "Enter a 10-digit mobile number.";
-  if (looksLikeTest(f.password)) e.password = NOT_TESTING;
-  else if (f.password.length < 8) e.password = "At least 8 characters.";
-  else if (f.password.length > 200) e.password = "At most 200 characters.";
+  const pw = looksLikeTest(f.password) ? NOT_TESTING : checkNewPassword(f.password);
+  if (pw) e.password = pw;
   return e;
 }
 
