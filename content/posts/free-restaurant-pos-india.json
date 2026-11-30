@@ -2,9 +2,13 @@
   "slug": "free-restaurant-pos-india",
   "title": "Free restaurant POS software in India: what is actually free?",
   "description": "Compare free restaurant POS plans, trials, hardware and renewal costs before selecting billing software for your outlet.",
-  "published_on": "2026-11-29",
-  "status": "published",
   "category": "Restaurant POS",
+  "keywords": "",
+  "image_prompt": "",
+  "image_alt": "Free restaurant POS software in India: what is actually free?",
+  "status": "published",
+  "publish_on": "2026-11-30",
+  "published_on": "2026-11-29",
   "body_html": "<p>A free trial is not a permanent free licence. Compare the total cost of billing, hardware, support and renewals before choosing a restaurant POS.</p><h2>Free plan versus trial</h2><p>A permanent free plan may limit registers, reporting or users. A trial expires. A demo may only show the software. Ask the vendor which applies and request the renewal price in writing.</p><h2>Calculate the real cost</h2><p>For an illustrative outlet, a ₹12,000 annual licence and ₹6,000 printer cost ₹18,000 in year one before tax or support. Divide by 12 for a ₹1,500 monthly equivalent. Compare the same period for every quote.</p><h2>Test before paying</h2><p>Enter ten real menu items, create a takeaway and dine-in order, cancel an item, print a receipt and reconcile cash against digital payments. Verify export and backup options.</p><h2>Try PosiNext</h2><p>PosiNext offers a 30-day trial according to its portal documentation and metadata; confirm current licence terms at signup.</p><p><a href=\"https://portal.posinext.com/register\">Start your trial</a></p><p>For further evaluation, read the <a href=\"/blog/how-to-choose-restaurant-pos-software-india/\">restaurant POS selection guide</a> and <a href=\"/blog/restaurant-pos-hardware-india/\">hardware checklist</a>.</p>",
   "faqs": [
     {
@@ -24,5 +28,7 @@
       "answer": "Confirm current terms at registration; do not assume a trial is a permanent licence."
     }
   ],
-  "image_alt": "Free restaurant POS software in India: what is actually free?"
+  "updated_on": "2026-11-30",
+  "author": "POSINEXT",
+  "updated_at": "2026-11-30T07:57:28Z"
 }
