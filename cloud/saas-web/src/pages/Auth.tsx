@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { account, ApiError, type PortalChecks, type ProductCode } from "../api";
 import { CaptchaField, useCaptcha } from "../components/Captcha";
 import { Notice } from "../components/Layout";
-import { checkCode, checkLogin, checkSignup, mobileDigits, toggleProduct, type FieldErrors, type LoginErrors, type SignupForm } from "../forms";
+import { checkCode, checkLogin, checkNewPassword, checkSignup, PASSWORD_RULES, mobileDigits, toggleProduct, type FieldErrors, type LoginErrors, type SignupForm } from "../forms";
 import { PRODUCT_COPY, PRODUCT_ORDER, productForType, productFromQuery, RESTAURANT_TYPES, restaurantTypeOf, type RestaurantType } from "../products";
 import { Link, navigate, useLocation } from "../router";
 import { useSession } from "../session";
@@ -15,6 +15,18 @@ function Field({ label, error, hint, children }: { label: string; error?: string
       {children}
       {error ? <small className="err">{error}</small> : hint ? <small>{hint}</small> : null}
     </label>
+  );
+}
+
+/** Under a new-password box: each rule ticks green as the password meets it. */
+export function PasswordRules({ password }: { password: string }) {
+  return (
+    <ul className="pw-rules" aria-label="Password needs">
+      {PASSWORD_RULES.map((r) => {
+        const met = r.ok(password);
+        return <li key={r.label} className={met ? "met" : undefined}>{met ? <Check size={13} /> : <X size={13} />}{r.label}</li>;
+      })}
+    </ul>
   );
 }
 
@@ -345,7 +357,7 @@ export function Register() {
           <Field label="Mobile" error={errors.phone}><input className="input" value={form.phone} onChange={(e) => set("phone")({ target: { value: mobileDigits(e.target.value) } })} inputMode="numeric" autoComplete="tel-national" placeholder="9876543210" aria-invalid={!!errors.phone} /></Field>
         </div>
         <Field label="Email" error={errors.email}><input className="input" value={form.email} onChange={set("email")} type="email" autoComplete="email" aria-invalid={!!errors.email} /></Field>
-        <Field label="Password" error={errors.password} hint="At least 8 characters. You also use it to sign in on your PC."><input className="input" value={form.password} onChange={set("password")} type="password" autoComplete="new-password" aria-invalid={!!errors.password} /></Field>
+        <Field label="Password" error={errors.password} hint="You also use it to sign in on your PC."><input className="input" value={form.password} onChange={set("password")} type="password" autoComplete="new-password" aria-invalid={!!errors.password} /><PasswordRules password={form.password} /></Field>
         <CaptchaField captcha={captcha} error={errors.captcha} onType={() => clear("captcha")} />
         <button className="btn btn-primary btn-lg btn-block" disabled={busy}>{busy ? "Creating…" : "Create account"}</button>
         <p className="muted small">One free trial per product for each business, PC and mobile number. After it you keep the Free plan: one PC, at no cost, for businesses billing up to ₹12 lakh a year.</p>
@@ -445,7 +457,8 @@ export function Forgot() {
   };
   const reset = async (e: FormEvent) => {
     e.preventDefault();
-    const bad = checkCode(code) ?? (password.length < 8 ? "The new password needs at least 8 characters." : null);
+    const weak = checkNewPassword(password);
+    const bad = checkCode(code) ?? (weak ? `New password: ${weak}` : null);
     if (bad) { setError(bad); return; }
     setBusy(true); setError(null);
     try { await account.reset(email.trim(), code.trim(), password); await reload(); navigate("/app"); }
@@ -479,7 +492,7 @@ export function Forgot() {
           </div>
           <Notice>{error}</Notice>
           <Field label="Code"><input className="input input-code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} autoFocus /></Field>
-          <Field label="New password" hint="At least 8 characters."><input className="input" value={password} onChange={(e) => setPassword(e.target.value)} type="password" autoComplete="new-password" /></Field>
+          <Field label="New password"><input className="input" value={password} onChange={(e) => setPassword(e.target.value)} type="password" autoComplete="new-password" /><PasswordRules password={password} /></Field>
           <button className="btn btn-primary btn-lg btn-block" disabled={busy}>{busy ? "Saving…" : "Set new password"}</button>
         </form>
       )}

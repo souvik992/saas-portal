@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { checkCaptcha, checkCode, checkLogin, checkSignup, mobileDigits, NOT_TESTING, deviceName, formatSize, isMobile, toggleProduct, type SignupForm } from "./forms";
+import { checkCaptcha, checkCode, checkLogin, checkNewPassword, checkSignup, PASSWORD_RULES, mobileDigits, NOT_TESTING, deviceName, formatSize, isMobile, toggleProduct, type SignupForm } from "./forms";
 import { productForType, productFromQuery, RESTAURANT_TYPES, restaurantTypeOf } from "./products";
 import { normalisePath } from "./router";
 
-const ok: SignupForm = { businessName: "Spice Garden", name: "Asha Rao", email: "asha@spicegarden.in", phone: "98765 43210", password: "tandoor-2026", products: ["fine_dine"] };
+const ok: SignupForm = { businessName: "Spice Garden", name: "Asha Rao", email: "asha@spicegarden.in", phone: "98765 43210", password: "Tandoor-2026", products: ["fine_dine"] };
 
 describe("no testing on the real portal", () => {
   it("a name, email or password with \"test\" in it (any case) gets the angry message, on sign-in and sign-up", () => {
@@ -29,6 +29,16 @@ describe("sign-up checks", () => {
       phone: "Enter a 10-digit mobile number.",
       password: "At least 8 characters.",
     });
+  });
+  it("a new password needs 8+ characters, a capital letter and a symbol", () => {
+    expect(checkNewPassword("Tandoor-2026")).toBeNull();
+    expect(checkNewPassword("Ab#1")).toBe("At least 8 characters.");
+    expect(checkNewPassword("tandoor-2026")).toBe("Add a capital letter (A-Z).");
+    expect(checkNewPassword("Tandoor2026")).toMatch(/^Add a symbol/);
+    expect(checkNewPassword("Tandoor 2026")).toMatch(/^Add a symbol/); // a space is not a symbol
+    expect(checkSignup({ ...ok, password: "tandoor-2026" })).toEqual({ password: "Add a capital letter (A-Z)." });
+    expect(PASSWORD_RULES.map((r) => r.ok("Tandoor-2026"))).toEqual([true, true, true]);
+    expect(PASSWORD_RULES.map((r) => r.ok("tandoor"))).toEqual([false, false, false]);
   });
   it("Indian mobile numbers with or without +91, 0 and spaces", () => {
     for (const m of ["9876543210", "+91 98765 43210", "098765-43210", "0091 9876543210"]) expect(isMobile(m)).toBe(true);
