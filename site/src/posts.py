@@ -355,6 +355,9 @@ def build(simple, write):
                    og_img=og, preload=p["image"], preload_sizes=COVER_SIZES, modified=p["updated"] or p["date"])
         doc = doc.replace('<meta property="og:locale"', f'<meta property="article:published_time" content="{p["date"]}">'
                           f'<meta property="article:section" content="{esc(p["category"])}"><meta property="og:locale"', 1)
+        custom = Path(__file__).parent / "blog_pages" / f"{slug}.html"
+        if custom.exists():  # a hand-made page (its own SEO tags, schema and styles) replaces the generated article
+            doc = custom.read_text(encoding="utf-8")
         write(f"/blog/{slug}/", doc, "0.7")
 
     # ---- for the /admin/ cover panel: every published post (code and CMS), its cover prompt and whether it has a cover
