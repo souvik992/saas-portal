@@ -28,6 +28,7 @@ import secrets
 import sys
 import threading
 import time
+import traceback
 import urllib.error
 import urllib.request
 from datetime import date
@@ -177,6 +178,8 @@ def github(cfg, method, path, body=None):
         raise GitHubError(e.code, msg or f"GitHub returned {e.code}")
     except urllib.error.URLError as e:
         raise GitHubError(502, f"Could not reach GitHub: {e.reason}")
+    except (TimeoutError, OSError) as e:  # a slow GitHub reply times out here, not as URLError
+        raise GitHubError(502, f"GitHub did not answer in time ({e}). Try again; check the site before retrying a publish.")
 
 
 def list_posts(cfg):
@@ -450,6 +453,9 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 msg = str(e)
             return self.send(status, {"error": msg})
+        except Exception:  # never drop the connection: Caddy would show a bare 502 with no reason
+            traceback.print_exc()
+            return self.send(500, {"error": "The CMS hit an error. Details: journalctl -u posinext-cms on the server."})
 
     def clear_cookie(self):
         return f"{COOKIE}=; Path=/admin; Max-Age=0; HttpOnly; Secure; SameSite=Strict"
