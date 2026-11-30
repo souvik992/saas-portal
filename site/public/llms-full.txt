@@ -234,7 +234,7 @@ A: Swiggy and Zomato orders on one screen (ODS) are in every plan, the Free plan
 
 ## Guides
 
-- [Free restaurant POS software in India: what is actually free?](https://posinext.com/blog/free-restaurant-pos-india/): Compare free restaurant POS plans, trials, hardware and renewal costs before selecting billing software for your outlet. (Published: 2026-11-29)
+- [Free Restaurant POS Software in India – Free Forever, Not Just a Trial](https://posinext.com/blog/free-restaurant-pos-india/): Start with POSINEXT free restaurant POS software in India. Free forever software plan for restaurants, cafes and cloud kitchens. Paid plans offer a 30-day free trial. (Published: 2026-11-29)
 - [Petpooja alternative in India: POS migration checklist](https://posinext.com/blog/petpooja-alternative/): Compare Petpooja alternatives using written quotes, hardware compatibility, menu migration, kitchen workflows and billing tests. (Published: 2026-11-29)
 - [POS for cafés, QSRs and cloud kitchens](https://posinext.com/blog/pos-for-cafes-qsr/): Evaluate café and quick-service POS software for menu modifiers, counter speed, kitchen handoffs and takeaway order accuracy. (Published: 2026-11-29)
 - [What is KOT in a restaurant? Kitchen order ticket guide](https://posinext.com/blog/restaurant-kot-guide/): Learn how kitchen order tickets communicate items, modifiers and amendments, and how to test restaurant kitchen order routing. (Published: 2026-11-29)
