@@ -145,7 +145,13 @@ posinext.com {
   header @admin Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
   # CMS backend (site/cms/cms_server.py): admin login, GitHub commits
   handle /admin/api/* {
-    request_body {
+    # a cover upload is base64 of a picture up to 8 MB (MAX_COVER_BODY in cms_server.py); everything else stays small
+    @coverUpload path /admin/api/covers/*
+    request_body @coverUpload {
+      max_size 12MB
+    }
+    @smallBody not path /admin/api/covers/*
+    request_body @smallBody {
       max_size 2MB
     }
     reverse_proxy 127.0.0.1:8787
