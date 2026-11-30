@@ -141,7 +141,7 @@ function LicenceCard({ licences, products }: { licences: Licence[] | null; produ
       <div className="trial">
         <p className="label">Free trial</p>
         <p className="big">{TRIAL_DAYS} days</p>
-        <p className="note">Starts when you sign in inside the app on your outlet&rsquo;s PC. Then the Free plan: one PC, at no cost, for businesses billing up to ₹12 lakh a year.</p>
+        <p className="note">Every feature. Starts when you sign in inside the app on your outlet&rsquo;s PC. After it, press <i>Request free licence</i> in the app for the Free plan: one PC, at no cost, for businesses billing up to ₹12 lakh a year.</p>
         <Link to="/app/downloads" className="btn btn-primary">Download the app <ArrowRight size={16} /></Link>
       </div>
     );
@@ -154,7 +154,7 @@ function LicenceCard({ licences, products }: { licences: Licence[] | null; produ
       <div className="bar" role="progressbar" aria-label="Trial days left" aria-valuemin={0} aria-valuemax={TRIAL_DAYS} aria-valuenow={left}>
         <span style={{ width: `${Math.min(100, Math.round((left / TRIAL_DAYS) * 100))}%` }} />
       </div>
-      <p className="note">{s.kind === "ended" ? "Choose a plan to keep billing." : "Then the Free plan keeps billing on one PC, at no cost, for businesses up to ₹12 lakh a year."}</p>
+      <p className="note">{s.kind === "ended" ? "Choose a plan, or press Request free licence in the app (Settings › Licence) for the Free plan." : "After it, press Request free licence in the app for the Free plan: one PC, at no cost, for businesses up to ₹12 lakh a year."}</p>
       <Link to="/app/plans" className="btn btn-primary">{s.kind === "ended" ? "Choose a plan" : "See the plans"} <ArrowRight size={16} /></Link>
     </div>
   );
@@ -523,7 +523,7 @@ function FreeSales() {
 function PlansPage() {
   return (
     <AreaPage title="Plans and billing">
-      <p className="muted" style={{ marginBottom: 16 }}>After your {TRIAL_DAYS}-day trial of every feature you keep the Free plan: GST billing, KOTs, tables, stock, reports and Swiggy and Zomato on one PC, at no cost, for businesses billing up to {rupees(FREE_SALES_LIMIT_PAISE / 100 / 1_00_000)} lakh a year. Paid plans add the captain app, kitchen display, Table QR, WhatsApp bills, purchases and recipes, more PCs, setup and training, and support. Prices are per outlet, per year, plus GST.</p>
+      <p className="muted" style={{ marginBottom: 16 }}>After your {TRIAL_DAYS}-day trial of every feature, ask for the Free plan with <i>Request free licence</i> in the app (we confirm it by email): GST billing, KOTs, tables, stock, reports and Swiggy and Zomato on one PC, at no cost, for businesses billing up to {rupees(FREE_SALES_LIMIT_PAISE / 100 / 1_00_000)} lakh a year. Paid plans add the captain app, kitchen display, Table QR, WhatsApp bills, purchases and recipes, more PCs, setup and training, and support. Prices are per outlet, per year, plus GST.</p>
       <FreeSales />
       <div className="plans">
         <section className="card plan">

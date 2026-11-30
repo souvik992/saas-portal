@@ -22,7 +22,7 @@ export interface Plan {
 /**
  * The Free plan (2026-11-29, modelled on Zoho POS's Free): one billing PC per product, for businesses billing up to
  * ₹12 lakh a year (PosiNext Cloud counts the synced bills of the last 365 days: hub/src/licences.ts freeSales). Every
- * account moves to it after the 30-day trial; the cloud renews its key by itself while the account is under the limit.
+ * account asks for it in the app after the 30-day trial (Request free licence, approved by us, since 2026-11-30); the cloud renews its key by itself while the account is under the limit.
  * The captain app, kitchen display, more kitchen stations, Table QR, WhatsApp bills, purchases, recipes and a second
  * owner are paid: the apps refuse them on a Free key.
  */

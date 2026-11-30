@@ -85,9 +85,9 @@ def build(simple, write):
             ("Installation and training", "Self-service", "Online", "1 visit", "2 visits"), ("Support", "Help centre and email", "Ticket and email", "Ticket and email", "Priority")]
     table = ('<div class="tb"><table><thead><tr><th>What is included</th><th>Free</th><th>Base</th><th>Growth</th><th>Scale</th></tr></thead><tbody>'
              + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td><td>{e}</td></tr>" for a, b, c, d, e in rows) + "</tbody></table></div>")
-    pfaq = [("Is there a free plan?", f'Yes. The Free plan costs ₹0 for businesses billing up to ₹12 lakh a year: GST billing, KOTs, tables, stock, reports and Swiggy and Zomato orders on one billing PC, with no limit on bills or menu items. Everyone starts with a 30-day trial of every feature and then moves to the Free plan by itself. <a href="/free-restaurant-pos/">About the free restaurant POS</a>.'),
+    pfaq = [("Is there a free plan?", f'Yes. The Free plan costs ₹0 for businesses billing up to ₹12 lakh a year: GST billing, KOTs, tables, stock, reports and Swiggy and Zomato orders on one billing PC, with no limit on bills or menu items. Everyone starts with a 30-day trial of every feature; after it, press Request free licence in the app and we confirm the Free plan by email. <a href="/free-restaurant-pos/">About the free restaurant POS</a>.'),
             ("What does the Free plan leave out?", 'The captain app, kitchen display, more than one kitchen station, Table QR, bills on WhatsApp, purchases and recipe-based stock, a second owner and more PCs come with the paid plans. What you set up during the trial keeps working.'),
-            ("Is there a free trial?", f'Yes, 30 days with no card. <a href="{PORTAL}/register">Create an account</a>, download the POS and start billing; after the trial you keep the Free plan.'),
+            ("Is there a free trial?", f'Yes, 30 days with no card. <a href="{PORTAL}/register">Create an account</a>, download the POS and start billing; after the trial, request the Free plan in the app.'),
             ("Is the price per outlet?", "Yes. Prices are per outlet, per year, before GST."),
             ("Are there setup fees?", "No setup fees. Online installation and training are included in every plan; Growth and Scale include visits."),
             ("Can I change plans later?", f'Yes. Write to <a href="mailto:{EMAIL}">{EMAIL}</a> or open a ticket in the customer portal.'),
@@ -110,6 +110,7 @@ def build(simple, write):
 
     # ---------- Changelog ----------
     log = [
+        ("2026-11-30", "Free plan on request", ["The 30-day trial of Fine Dine and QSR has every feature.", "After the trial, press Request free licence in the app: your request gets a ticket number, and we confirm the Free plan by email."]),
         ("2026-11-29", "Free plan, like the big names", ["The Free plan is now for businesses billing up to ₹12 lakh a year, on one billing PC: GST billing, KOTs, tables, stock, reports and Swiggy and Zomato orders.", "The captain app, kitchen display, more kitchen stations, Table QR, bills on WhatsApp, purchases, recipes and more owners move to the paid plans."]),
         ("2026-11-22", "Free plan", ["A Free plan for Fine Dine and QSR: every feature on one billing PC, no limit on bills, menu items or sales, at no cost.", "After the 30-day trial the POS moves to the Free plan by itself instead of locking."]),
         ("2026-11-12", "PosiNext Cloud", ["DinePOS Cloud and the Tiffin order hub merged into one service, PosiNext Cloud, for both products."]),

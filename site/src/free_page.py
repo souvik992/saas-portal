@@ -69,7 +69,7 @@ FAQ = [
     ("What hardware do I need?",
      "A Windows 10 or 11 PC or laptop and a 58 mm or 80 mm thermal receipt printer (USB, LAN, Wi-Fi or Bluetooth)."),
     ("What happens after the 30-day trial?",
-     f"Nothing stops. Your POS moves to the Free plan by itself and keeps renewing while the PC goes online now and then, as long as you bill up to {LIMIT} a year. "
+     f"Press <b>Request free licence</b> in the app (Settings › Licence). We confirm it by email, and your POS keeps renewing the Free plan while the PC goes online now and then, as long as you bill up to {LIMIT} a year. "
      "You only pay if you want the paid features, more PCs or support."),
     ("Is POSINEXT a free alternative to Petpooja?",
      "POSINEXT has a free plan for one PC, and its paid plans cost half of Petpooja's published prices. "
@@ -95,7 +95,7 @@ def build(write):
                   + check_list(["GST billing, KOT &amp; UPI QR", "Tables and floor plan (Fine Dine)", "Swiggy &amp; Zomato orders",
                                 "Stock &amp; 40+ reports", "Unlimited bills &amp; menu items"])
                   + f'<a class="btn btn-p" href="{SIGNUP}">Sign up free {ico("arrow")}</a>'
-                  '<p class="fz-fine">No card. 30-day trial first, then free for good.</p></div>')
+                  '<p class="fz-fine">No card. 30-day trial of every feature, then request the Free plan in the app.</p></div>')
     hero = (f'{bc}<section class="hero sm fz-hero"><div class="w"><div class="rel"><span class="ey ey-h">Free restaurant POS software · India</span>'
             '<h1>The <span class="pc">free restaurant POS</span> for small restaurants</h1>'
             f'<p class="lead">GST billing, KOT, tables, stock, reports and Swiggy &amp; Zomato orders, free on one PC for businesses billing up to {LIMIT} a year. '
