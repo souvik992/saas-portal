@@ -95,8 +95,8 @@
   "prompt": "A scene that illustrates the restaurant guide \"What is KOT in a restaurant? Kitchen order ticket guide\" (Restaurant POS), showing a real Indian restaurant, café or cloud kitchen at work. Clean flat isometric vector illustration, modern SaaS infographic style, simple geometric objects and icons joined by arrows and dotted connector lines, soft off-white background, POSINEXT palette of crimson red and deep navy with light grey and a touch of warm orange, smooth soft shadows, plain unlabelled shapes, generous empty space, minimal and uncluttered, wide landscape 16:9 composition."
  },
  "restaurant-pos-hardware-india": {
-  "model": "@cf/black-forest-labs/flux-1-schnell",
-  "quality": "8 steps",
-  "prompt": "A scene that illustrates the restaurant guide \"Restaurant POS hardware in India: billing and printer checklist\" (Restaurant POS), showing a real Indian restaurant, café or cloud kitchen at work. Clean flat isometric vector illustration, modern SaaS infographic style, simple geometric objects and icons joined by arrows and dotted connector lines, soft off-white background, POSINEXT palette of crimson red and deep navy with light grey and a touch of warm orange, smooth soft shadows, plain unlabelled shapes, generous empty space, minimal and uncluttered, wide landscape 16:9 composition."
+  "model": "Original programmatic illustration",
+  "quality": "1536 × 864 JPEG",
+  "prompt": "A central billing terminal linked by dotted crimson lines to a receipt printer, kitchen display, UPS and Wi-Fi router. Flat vector diagram in crimson, deep navy and warm off-white, with no lettering."
  }
 }
