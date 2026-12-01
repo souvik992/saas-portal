@@ -93,5 +93,10 @@
   "model": "Original programmatic illustration",
   "quality": "1536 × 864 JPEG",
   "prompt": "A central billing terminal linked by dotted crimson lines to a receipt printer, kitchen display, UPS and Wi-Fi router. Flat vector diagram in crimson, deep navy and warm off-white, with no lettering."
+ },
+ "restaurant-loyalty-program-india": {
+  "model": "@cf/black-forest-labs/flux-1-schnell",
+  "quality": "8 steps",
+  "prompt": "A restaurant receipt in the centre linked by curved arrows to a stamp card with filled circles, a stack of coins, a gift box and a coffee cup, with a circular arrow looping back to the receipt to show repeat visits.. Clean flat isometric vector illustration, modern SaaS infographic style, simple geometric objects and icons joined by arrows and dotted connector lines, soft off-white background, POSINEXT palette of crimson red and deep navy with light grey and a touch of warm orange, smooth soft shadows, plain unlabelled shapes, generous empty space, minimal and uncluttered, wide landscape 16:9 composition."
  }
 }
