@@ -46,7 +46,7 @@ Each post goes deep on one channel or problem and links back to the pillar guide
 - [x] ONDC for restaurants: how to join, costs, and what results to expect — ondc-for-restaurants-india (2026-11-24)
 - [x] Instagram and reels marketing for restaurants and cafés in India — instagram-marketing-restaurants-india (2026-11-25)
 - [x] Working with local food influencers and creators: briefs, pricing and tracking — food-influencer-marketing-restaurants-india (2026-11-26)
-- [ ] Restaurant loyalty programs that work in India (points, cashback, memberships)
+- [x] Restaurant loyalty programs that work in India (points, cashback, memberships) — restaurant-loyalty-program-india (2026-12-01)
 - [ ] Table QR ordering: does it increase average order value and table turns?
 - [ ] Corporate and office lunch orders: how restaurants win bulk and recurring B2B orders
 - [ ] Catering and party orders: pricing, menus and a simple booking process
@@ -87,3 +87,4 @@ questions restaurant owners search for) before writing.
 - 2026-11-25 instagram-marketing-restaurants-india — what Instagram ranks (watch time, likes, sends, originality, trial reels), profile setup, reels content table, ASCI creator disclosure rules, ₹3,000 illustrative boost example and POS code tracking, sourced from NapoleonCat, Meta Newsroom, Social Media Today, SEJ, TechCrunch and ASCI
 - 2026-11-26 food-influencer-marketing-restaurants-india — finding local creators, published ₹ fee estimates table, barter/fee/bonus models, ASCI and Consumer Affairs disclosure rules, Section 194R TDS, one-page brief, per-code tracking, ₹12,600 illustrative 3-creator example and 30-day plan, sourced from Kofluence (MediaInfoline), Outlook Business, IBTimes, PIB/Consumer Affairs, ASCI and Income Tax Department
 - 2026-11-30 restaurant-pos-hardware-india — expanded existing article (no new URL); hardware selection, printer interfaces, kitchen routing, UPS and networking, ₹16,000 illustrative first-year worksheet, acceptance checklist, six FAQs; original independent cover; sources: Microsoft, Epson India, Schneider Electric India.
+- 2026-12-01 restaurant-loyalty-program-india — points vs stamps vs cashback vs tiers vs paid membership table, reward pricing at food cost, ₹12,560 illustrative café break-even (48 extra visits), DPDP Rules consent, TRAI SMS rules, GST on loyalty discounts (Circular 92), monthly metrics and 30-day plan, sourced from KPMG India, Restaurant India/ThePrint (Starbucks Rewards), Outlook Business, PIB, India Briefing, TRAI and CBIC
