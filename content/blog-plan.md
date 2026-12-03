@@ -48,7 +48,7 @@ Each post goes deep on one channel or problem and links back to the pillar guide
 - [x] Working with local food influencers and creators: briefs, pricing and tracking — food-influencer-marketing-restaurants-india (2026-11-26)
 - [x] Restaurant loyalty programs that work in India (points, cashback, memberships) — restaurant-loyalty-program-india (2026-12-01)
 - [x] Table QR ordering: does it increase average order value and table turns? — qr-code-table-ordering-restaurants (2026-12-02)
-- [ ] Corporate and office lunch orders: how restaurants win bulk and recurring B2B orders
+- [x] Corporate and office lunch orders: how restaurants win bulk and recurring B2B orders — corporate-lunch-orders-restaurants-india (2026-12-03)
 - [ ] Catering and party orders: pricing, menus and a simple booking process
 - [ ] Local SEO for restaurant websites: menu pages, schema and near-me keywords
 - [ ] How restaurants show up in ChatGPT, Gemini and Google AI answers
@@ -89,3 +89,4 @@ questions restaurant owners search for) before writing.
 - 2026-11-30 restaurant-pos-hardware-india — expanded existing article (no new URL); hardware selection, printer interfaces, kitchen routing, UPS and networking, ₹16,000 illustrative first-year worksheet, acceptance checklist, six FAQs; original independent cover; sources: Microsoft, Epson India, Schneider Electric India.
 - 2026-12-01 restaurant-loyalty-program-india — points vs stamps vs cashback vs tiers vs paid membership table, reward pricing at food cost, ₹12,560 illustrative café break-even (48 extra visits), DPDP Rules consent, TRAI SMS rules, GST on loyalty discounts (Circular 92), monthly metrics and 30-day plan, sourced from KPMG India, Restaurant India/ThePrint (Starbucks Rewards), Outlook Business, PIB, India Briefing, TRAI and CBIC
 - 2026-12-02 qr-code-table-ordering-restaurants — QR menu vs ordering vs pay-at-table, Tan & Netessine 66-restaurant study (meals ~10% shorter, checks ~1% higher), vendor claims and guest surveys in context, illustrative 20-table ₹ example, 4-week pilot with metrics table, FSSAI display rules, UPI MDR status and DPDP consent, sourced from INFORMS/Management Science, Restaurant Dive, Hospitality Net, Square, Lightspeed, Toast, Hospitality Technology, Restaurant India, FSSAI, Inc42, Outlook Money and PIB
+- 2026-12-03 corporate-lunch-orders-restaurants-india — five corporate order types table, what office buyers need, corporate menu steps, ₹99,000/month illustrative recurring account, GST/e-invoice/TDS (194C→393)/MSME 45-day notes, finding accounts, meal-card acceptance and 30-day plan, sourced from JLL, Business Standard, Yahoo Finance/Financial Express, EazyDiner, TaxGuru, Tally, Income Tax Department, Taxmann and Pluxee
