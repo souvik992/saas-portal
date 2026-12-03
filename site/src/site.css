@@ -315,3 +315,11 @@ div.cv{display:grid;place-items:center;color:rgba(255,255,255,.92)}div.cv .i{wid
 @media (min-width:640px){.fz-price{font-size:4rem}}
 @media (min-width:768px){.fz-steps{grid-template-columns:repeat(3,1fr)}.fz-two{grid-template-columns:1fr 1fr}}
 @media (min-width:1024px){.fz-vis{display:block}.fz-vis .fz-card{position:relative;z-index:1;width:19rem;margin:-10rem -1rem 0 auto}}
+
+/* Optional website analytics consent */
+[data-analytics-preferences]{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.analytics-consent{position:fixed;z-index:20;bottom:1rem;left:1rem;width:min(27rem,calc(100% - 2rem));background:#fff;color:#101827;border:1px solid #e3e8ef;border-radius:12px;box-shadow:0 10px 32px #10182722;padding:1rem;font-size:.875rem}
+.analytics-consent p{margin:0 0 .75rem}
+.analytics-consent div{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.analytics-consent button{font:inherit;font-weight:700;border:1px solid #bac4d1;background:#fff;color:#101827;padding:.4rem .65rem;border-radius:7px;cursor:pointer}
+.analytics-consent a{color:#952329;text-decoration:underline}

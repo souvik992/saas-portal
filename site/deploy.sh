@@ -134,10 +134,10 @@ posinext.com {
   header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
   header Cross-Origin-Opener-Policy same-origin
   header -Server
-  # the pages: scripts only from this site (no inline script can run, so injected code cannot either); the Book a
-  # Demo form posts to the portal's /v1/demo-requests
+  # Public pages use external analytics scripts only after consent. Inline scripts remain disabled.
+  # Demo and enquiry forms submit to the customer portal's Hub API.
   @site not path /admin /admin/*
-  header @site Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://portal.posinext.com; form-action 'self' https://portal.posinext.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+  header @site Content-Security-Policy "default-src 'self'; script-src 'self' https://portal.posinext.com/v1/website/tracker.js https://www.googletagmanager.com https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://portal.posinext.com https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.clarity.ms https://c.bing.com; form-action 'self' https://portal.posinext.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
   # the CMS: never cached, never indexed, never framed; its page has its own inline script
   @admin path /admin /admin/*
   header @admin Cache-Control "no-store"
