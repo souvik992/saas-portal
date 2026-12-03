@@ -103,5 +103,10 @@
   "model": "@cf/black-forest-labs/flux-1-schnell",
   "quality": "8 steps",
   "prompt": "A restaurant table with a small QR code stand in the centre, linked by arrows to a smartphone, a kitchen ticket printer and a coin stack, with a clock and a rising bar chart beside it to show faster service and higher spend.. Clean flat isometric vector illustration, modern SaaS infographic style, simple geometric objects and icons joined by arrows and dotted connector lines, soft off-white background, POSINEXT palette of crimson red and deep navy with light grey and a touch of warm orange, smooth soft shadows, plain unlabelled shapes, generous empty space, minimal and uncluttered, wide landscape 16:9 composition."
+ },
+ "corporate-lunch-orders-restaurants-india": {
+  "model": "@cf/black-forest-labs/flux-1-schnell",
+  "quality": "8 steps",
+  "prompt": "A restaurant building on the left linked by arrows to a stack of meal boxes, a delivery scooter and an office tower, with a calendar and a coin stack beside the office to show recurring weekday orders and steady income.. Clean flat isometric vector illustration, modern SaaS infographic style, simple geometric objects and icons joined by arrows and dotted connector lines, soft off-white background, POSINEXT palette of crimson red and deep navy with light grey and a touch of warm orange, smooth soft shadows, plain unlabelled shapes, generous empty space, minimal and uncluttered, wide landscape 16:9 composition."
  }
 }
