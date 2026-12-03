@@ -184,7 +184,7 @@ def footer():
     return (f'<footer class="ft"><div class="w"><div class="fg"><div class="fb">{LOGO}'
             f'<p>The complete restaurant operating system. One platform, every touchpoint.</p>'
             f'<p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>{cols}</div>'
-            f'<div class="fbt"><p>&copy; 2026 POSINEXT. All rights reserved.</p><div><a href="/privacy/">Privacy</a>'
+            f'<div class="fbt"><p>&copy; 2026 POSINEXT. All rights reserved.</p><div><a href="/privacy/">Privacy</a><button type="button" data-analytics-preferences hidden>Analytics preferences</button>'
             f'<a href="/terms/">Terms</a><a href="/security/">Security</a></div></div></div></footer>')
 
 
@@ -192,12 +192,15 @@ def footer():
 DEMO_API = PORTAL + "/v1/demo-requests"
 
 
-def demo_form(p):
+def demo_form(p, contact=False):
     """p: id prefix, so the form can appear twice on a page without clashing ids."""
     def f(k, label, attrs=""):
         return f'<div><label for="{p}-{k}">{label}</label><input id="{p}-{k}" name="{k}" {attrs}></div>'
-    return (f'<form class="fm dm" action="{DEMO_API}" method="post">'
-            '<input type="hidden" name="source" value="Book a Demo">'
+    source = "Website contact" if contact else "Book a Demo"
+    event = "contact_form_submit" if contact else "demo_request"
+    submit = "Send enquiry" if contact else "Request demo"
+    return (f'<form class="fm dm" action="{DEMO_API}" method="post" data-event="{event}" data-clarity-mask="true">'
+            f'<input type="hidden" name="source" value="{source}">'
             '<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>'
             '<div class="g2">' + f("name", "Your name *", 'autocomplete="name" maxlength="100" required')
             + f("phone", "Phone *", 'type="tel" autocomplete="tel" maxlength="20" minlength="7" required') + "</div>"
@@ -207,7 +210,7 @@ def demo_form(p):
             + f("outlets", "Number of outlets", 'maxlength="20" placeholder="e.g. 1, 2–5"') + "</div>"
             + f'<div><label for="{p}-message">What are you looking for?</label><textarea id="{p}-message" name="message" rows="3" maxlength="1000"></textarea></div>'
             '<p class="er" role="alert" hidden></p>'
-            '<button class="btn btn-p" type="submit">Request demo</button>'
+            f'<button class="btn btn-p" type="submit">{submit}</button>'
             f'<noscript><p class="mc" style="font-size:.8125rem">This form needs JavaScript. You can also email these details to <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></noscript></form>'
             f'<div class="dm-ok" role="status" hidden><span class="ti">{ico("check", "i5")}</span><h2>Request received</h2>'
             '<p>Thanks! Our team will contact you shortly.</p><p class="dm-n" hidden></p></div>')
@@ -226,13 +229,16 @@ DEMO_JS = ("(()=>{const d=document.getElementById('demo');"
            "d.querySelector('form').hidden=false;d.querySelector('.dm-ok').hidden=true;d.showModal()});"
            "if(d)d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.x'))d.close()});"
            "document.querySelectorAll('form.dm').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();"
-           "const b=f.querySelector('[type=submit]'),er=f.querySelector('.er');let m='';er.hidden=true;b.disabled=true;b.textContent='Sending…';"
+           "const b=f.querySelector('[type=submit]'),er=f.querySelector('.er');let m='';const label=b.textContent;if(b.disabled)return;er.hidden=true;b.disabled=true;b.textContent='Sending…';"
            "try{const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});"
-           "if(r.ok){const j=await r.json().catch(()=>null),ok=f.nextElementSibling,n=ok.querySelector('.dm-n');f.reset();f.hidden=true;"
+           "if(r.ok){const j=await r.json().catch(()=>null),ok=f.nextElementSibling,n=ok.querySelector('.dm-n');"
+           "const name=f.dataset.event,buttonName=name==='contact_form_submit'?'contact_form':'demo_form';"
+           "if(!f.elements.namedItem('website').value)document.dispatchEvent(new CustomEvent('posinext:analytics',{detail:{name,buttonName}}));"
+           "f.reset();f.hidden=true;"
            "if(n){n.textContent=j&&j.ticket?'Your request number is #'+j.ticket+'. Quote it when you call or write to us.':'';n.hidden=!n.textContent}ok.hidden=false}"
            "else{const j=await r.json().catch(()=>null);m=j&&j.error&&j.error.message||''}}catch(x){}"
            "if(!f.hidden){er.textContent=(m?m+'. ':'Something went wrong. ')+'Please try again, or email " + EMAIL + ".';er.hidden=false}"
-           "b.disabled=false;b.textContent='Request demo'}))})();")
+           "b.disabled=false;b.textContent=label}))})();")
 # served as its own file (build.py writes it), so the site's Content-Security-Policy can refuse every inline script;
 # the query changes with the script, so a cached copy is never used after it changes
 DEMO_JS_URL = "/js/site.js?v=" + __import__("hashlib").sha256(DEMO_JS.encode()).hexdigest()[:10]
@@ -361,7 +367,8 @@ def page(path, title, desc, body, schema=(), og_type="website", og_img=None, pre
             f'<meta name="twitter:image" content="{SITE}{og_img}">'
             f'<link rel="alternate" type="text/plain" title="POSINEXT for AI assistants" href="/llms.txt">'
             f'<script type="application/ld+json">{ld}</script></head>')
-    dlg = "" if 'class="fm dm"' in body else DEMO_DIALOG
+    dlg = "" if path == "/book-a-demo/" else DEMO_DIALOG
     main = f'<a class="skip" href="#main">Skip to content</a>{header(path)}<main id="main">{body}</main>{footer()}{dlg}'
-    doc = f"{head}<body>{sprite(main)}{main}<script src=\"{DEMO_JS_URL}\" defer></script></body></html>"
+    doc = f"{head}<body>{sprite(main)}{main}<script src=\"{DEMO_JS_URL}\" defer></script>"
+    doc += f'<script src="{PORTAL}/v1/website/tracker.js" defer></script></body></html>'
     return re.sub(r">\s+<", "><", doc)

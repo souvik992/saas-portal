@@ -1,7 +1,7 @@
 import {
-  Activity, ArrowRight, BarChart3, BookOpen, Boxes, Check, CreditCard, Download as DownloadIcon, KeyRound, LifeBuoy, Megaphone, MessageSquarePlus, Puzzle, Search, Smartphone, UserRound,
+  Activity, ArrowRight, BarChart3, BookOpen, Boxes, Check, CreditCard, Download as DownloadIcon, KeyRound, LifeBuoy, Megaphone, MessageSquarePlus, Puzzle, Search, Smartphone, UserRound, X,
 } from "lucide-react";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { account, ApiError, downloadHref, support, type Download, type Licence, type Me, type ProductCode, type SignIn } from "../api";
 import { Notice } from "../components/Layout";
 import { checkNewPassword, deviceName, formatSize, toggleProduct } from "../forms";
@@ -164,6 +164,7 @@ function LicenceCard({ licences, products }: { licences: Licence[] | null; produ
 function AreaHome({ me }: { me: Me }) {
   const { query } = useLocation();
   const welcome = query.get("welcome") === "1";
+  const dashboardHeading = useRef<HTMLHeadingElement>(null);
   const products = me.account.products;
   const names = products.map((p) => productCopy(p).name).join(" and ");
   const [licences, setLicences] = useState<Licence[] | null>(null);
@@ -192,7 +193,7 @@ function AreaHome({ me }: { me: Me }) {
       <section className="card dash-hero">
         <div>
           <p className="kicker">Client area</p>
-          <h1>{greeting()}, <span className="accent">{first}</span></h1>
+          <h1 ref={dashboardHeading} tabIndex={-1}>{greeting()}, <span className="accent">{first}</span></h1>
           <p className="sub">{me.account.name} • {names}</p>
           <form className="search" role="search" onSubmit={search}>
             <Search size={16} aria-hidden />
@@ -203,14 +204,10 @@ function AreaHome({ me }: { me: Me }) {
       </section>
 
       {welcome ? (
-        <div className="card welcome stack">
-          <h2 style={{ fontSize: 20 }}>Your account is ready. Next:</h2>
-          <ol className="stack" style={{ margin: 0, paddingLeft: 20, gap: 8 }}>
-            <li><b>Download</b> the Windows app for {names} and install it on your outlet&rsquo;s main PC.</li>
-            <li><b>Sign in</b> in the app with this email and password, and choose <i>Start 30-day free trial</i>.</li>
-          </ol>
-          <div><Link to="/app/downloads" className="btn btn-primary">Go to downloads</Link></div>
-        </div>
+        <WelcomeDownloads products={products} onDismiss={() => {
+          navigate("/app", { replace: true });
+          dashboardHeading.current?.focus();
+        }} />
       ) : null}
 
       <div className="dash-groups">
@@ -293,6 +290,104 @@ function OsLogo({ os, size = 28 }: { os: Os; size?: number }) {
       <path d="M6.2 7.6 4.6 5M17.8 7.6 19.4 5" strokeWidth="1.6" strokeLinecap="round" fill="none" stroke="currentColor" />
       <circle cx="8.3" cy="14.6" r="1.1" className="os-eye" /><circle cx="15.7" cy="14.6" r="1.1" className="os-eye" />
     </svg>
+  );
+}
+
+const ONBOARDING_PLATFORMS = [
+  { os: "windows", description: "For your outlet's Windows PC", format: ".exe" },
+  { os: "android", description: "For Android POS machines and tablets", format: ".apk" },
+] as const;
+
+function WelcomeDownloads({ products, onDismiss }: { products: ProductCode[]; onDismiss: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const { data, error, reload } = useData(loadDownloads);
+  const installers = (data ?? []).filter((item) =>
+    item.kind === "app" && item.id !== "dinepos-android-32" && products.includes(item.product),
+  );
+
+  useEffect(() => {
+    const node = dialog.current!;
+    node.showModal();
+    heading.current?.focus();
+    return () => { node.close(); };
+  }, []);
+
+  const dismiss = () => {
+    dialog.current?.close();
+    onDismiss();
+  };
+
+  return (
+    <dialog
+      ref={dialog}
+      className="signup-download"
+      aria-labelledby="signup-download-title"
+      aria-describedby="signup-download-description"
+      onCancel={(event) => { event.preventDefault(); dismiss(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) dismiss(); }}
+    >
+      <div className="signup-download-panel">
+        <header className="signup-download-header">
+          <span className="signup-download-confirmation"><Check size={15} aria-hidden /> Account created</span>
+          <button type="button" className="btn btn-ghost signup-download-close" aria-label="Close downloads" onClick={dismiss}>
+            <X size={20} aria-hidden />
+          </button>
+          <h2 ref={heading} tabIndex={-1} id="signup-download-title">Download your POS app</h2>
+          <p className="muted small" id="signup-download-description">
+            Choose the device you&rsquo;ll use for billing. Install the app, then sign in to start your {TRIAL_DAYS}-day trial.
+          </p>
+        </header>
+        <div className="signup-download-body">
+          {error ? (
+            <div className="signup-download-error">
+              <Notice>We couldn&rsquo;t load the installers. Please try again.</Notice>
+              <button type="button" className="btn" onClick={reload}>Retry</button>
+            </div>
+          ) : (
+            <div className="signup-download-grid" aria-busy={data === null}>
+              {ONBOARDING_PLATFORMS.map(({ os, description, format }) => {
+                const builds = installers.filter((item) => osOf(item) === os);
+                return (
+                  <section key={os} className="card signup-download-platform" aria-label={OS_NAME[os]}>
+                    <div className="signup-download-platform-head">
+                      <span className={`signup-download-icon signup-download-icon-${os}`}><OsLogo os={os} size={24} /></span>
+                      <div><h3>{OS_NAME[os]}</h3><p className="muted small">{description}</p></div>
+                    </div>
+                    {data === null ? (
+                      <p className="muted small" role="status">Loading {OS_NAME[os]} builds&hellip;</p>
+                    ) : builds.length ? (
+                      <ul className="signup-download-builds">
+                        {builds.map((build) => (
+                          <li key={build.id}>
+                            {build.available ? (
+                              <a className="signup-download-build" href={downloadHref(build.id)} aria-label={`Download ${build.name}`}>
+                                <span><strong>{build.name}</strong><small>{[format, build.version && `v${build.version}`, formatSize(build.size)].filter(Boolean).join(" \u00b7 ")}</small></span>
+                                <span className="signup-download-arrow"><DownloadIcon size={17} aria-hidden /></span>
+                              </a>
+                            ) : (
+                              <div className="signup-download-build signup-download-unavailable">
+                                <span><strong>{build.name}</strong><small>Not available yet</small></span>
+                              </div>
+                            )}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="muted small">No {OS_NAME[os]} build is available for your products yet.</p>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+          )}
+        </div>
+        <footer className="signup-download-footer">
+          <Link to="/app/downloads" replace>See all downloads <ArrowRight size={14} aria-hidden /></Link>
+          <button type="button" className="btn" onClick={dismiss}>Continue to dashboard</button>
+        </footer>
+      </div>
+    </dialog>
   );
 }
 

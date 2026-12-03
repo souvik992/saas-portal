@@ -1,5 +1,5 @@
 import { Check, CheckCircle2, X } from "lucide-react";
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { account, ApiError, type PortalChecks, type ProductCode } from "../api";
 import { CaptchaField, useCaptcha } from "../components/Captcha";
 import { Notice } from "../components/Layout";
@@ -7,6 +7,7 @@ import { checkCode, checkLogin, checkNewPassword, checkSignup, PASSWORD_RULES, m
 import { PRODUCT_COPY, PRODUCT_ORDER, productForType, productFromQuery, RESTAURANT_TYPES, restaurantTypeOf, type RestaurantType } from "../products";
 import { Link, navigate, useLocation } from "../router";
 import { useSession } from "../session";
+import { prepareSignupTracking, trackSignup } from "../website-tracking";
 
 function Field({ label, error, hint, children }: { label: string; error?: string | undefined; hint?: string; children: ReactNode }) {
   return (
@@ -275,20 +276,35 @@ export function Register() {
   const [type, setType] = useState<RestaurantType | null>(first === "fine_dine" ? "fine_dine" : null);
   const [phoneStep, setPhoneStep] = useState<PhoneStep | null>(null);
   const captcha = useCaptcha();
+  const started = useRef(false);
+  const completed = useRef(false);
+  useEffect(prepareSignupTracking, []);
+  const welcome = () => {
+    if (!completed.current) {
+      completed.current = true;
+      trackSignup("signup_completed", "trial_signup");
+    }
+    return reload().then(() => navigate("/app?welcome=1"));
+  };
   // typing in a field clears that field's message
   const clear = (k: keyof FieldErrors) => setErrors((prev) => { const { [k]: _gone, ...rest } = prev; return rest; });
   const set = (k: keyof Omit<SignupForm, "products">) => (e: { target: { value: string } }) => { setForm({ ...form, [k]: e.target.value }); clear(k); };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     const pic = captcha.check();
     const bad: FieldErrors = { ...(type ? {} : { restaurantType: "Choose your restaurant type." }), ...checkSignup(form), ...(pic ? { captcha: pic } : {}) };
     setErrors(bad);
     if (Object.keys(bad).length) return;
     setBusy(true); setError(null);
+    if (!started.current) {
+      started.current = true;
+      trackSignup("signup_started");
+    }
     try {
       const r = await account.signup({ ...form, email: form.email.trim(), ...captcha.payload() });
-      if (r.verify) setVerifying(r.email); else { await reload(); navigate("/app?welcome=1"); }
+      if (r.verify) setVerifying(r.email); else await welcome();
     } catch (err) {
       void captcha.renew(); // each picture is good for one try
       const ps = phoneStepOf(err); // email verification off, mobile verification on: the account is made, the SMS code is next
@@ -308,7 +324,6 @@ export function Register() {
     </>
   );
 
-  const welcome = () => void reload().then(() => navigate("/app?welcome=1"));
   if (phoneStep) return <AuthPage side={side} photo="register" frame="grow"><VerifyPhone step={phoneStep} onDone={welcome} /></AuthPage>;
   if (verifying) {
     return <AuthPage side={side} photo="register" frame="grow"><VerifyCode email={verifying} password={form.password} onDone={welcome} onPhone={setPhoneStep} /></AuthPage>;
@@ -354,7 +369,7 @@ export function Register() {
         <Field label="Business name" error={errors.businessName}><input className="input" value={form.businessName} onChange={set("businessName")} autoComplete="organization" aria-invalid={!!errors.businessName} /></Field>
         <div className="grid-2">
           <Field label="Your name" error={errors.name}><input className="input" value={form.name} onChange={set("name")} autoComplete="name" aria-invalid={!!errors.name} /></Field>
-          <Field label="Mobile" error={errors.phone}><input className="input" value={form.phone} onChange={(e) => set("phone")({ target: { value: mobileDigits(e.target.value) } })} inputMode="numeric" autoComplete="tel-national" placeholder="9876543210" aria-invalid={!!errors.phone} /></Field>
+          <Field label="Mobile" error={errors.phone}><input className="input" value={form.phone} onChange={(e) => set("phone")({ target: { value: mobileDigits(e.target.value) } })} inputMode="numeric" autoComplete="tel-national" aria-invalid={!!errors.phone} /></Field>
         </div>
         <Field label="Email" error={errors.email}><input className="input" value={form.email} onChange={set("email")} type="email" autoComplete="email" aria-invalid={!!errors.email} /></Field>
         <Field label="Password" error={errors.password} hint="You also use it to sign in on your PC."><input className="input" value={form.password} onChange={set("password")} type="password" autoComplete="new-password" aria-invalid={!!errors.password} /><PasswordRules password={form.password} /></Field>

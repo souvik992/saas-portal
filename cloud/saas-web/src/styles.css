@@ -243,7 +243,40 @@ textarea.input { height: auto; min-height: 120px; padding: 12px 16px; resize: ve
 .plan-price { font-size: 32px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin: 4px 0; }
 .plan-price span { font-weight: 400; letter-spacing: 0; }
 .plan .ticks { flex: 1; font-size: 14px; }
-.welcome { margin-top: 24px; padding: 24px; border-color: color-mix(in oklch, var(--primary) 40%, transparent); }
+/* Post-registration installer picker */
+.signup-download { width: min(740px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--border); border-radius: 20px; color: var(--foreground); background: var(--card); box-shadow: 0 24px 72px rgb(28 12 14 / .24); }
+.signup-download::backdrop { background: rgb(28 17 22 / .57); backdrop-filter: blur(3px); }
+html:has(.signup-download[open]) { overflow: hidden; }
+.signup-download-header { position: relative; display: grid; justify-items: start; gap: 10px; padding: 28px 32px 24px; background: radial-gradient(ellipse at top right, var(--primary-soft), transparent 63%), var(--card); border-bottom: 1px solid var(--border); }
+.signup-download-confirmation { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; background: var(--ok-soft); color: oklch(37% .10 150); font-size: 12px; font-weight: 600; }
+.signup-download-header h2 { font-size: clamp(24px, 5vw, 34px); }
+.signup-download-header p { max-width: 52ch; }
+.signup-download-close { position: absolute; top: 16px; right: 16px; width: 42px; padding: 0; }
+.signup-download-body { padding: 22px 32px; }
+.signup-download-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.signup-download-platform { display: grid; align-content: start; gap: 14px; min-width: 0; padding: 14px; }
+.signup-download-platform-head { display: flex; align-items: center; gap: 10px; }
+.signup-download-platform-head h3 { font-size: 17px; margin-bottom: 3px; }
+.signup-download-platform-head .small { font-size: 12px; }
+.signup-download-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 10px; }
+.signup-download-icon-windows { background: #eef6ff; }
+.signup-download-icon-android { background: #eaf7ef; }
+.signup-download-builds { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.signup-download-build { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 9px 10px; min-height: 54px; border-radius: var(--radius); background: var(--background); color: var(--foreground); font-size: 13px; }
+a.signup-download-build:hover { background: var(--primary-soft); text-decoration: none; }
+.signup-download-build strong, .signup-download-build small { display: block; }
+.signup-download-build small { margin-top: 2px; color: var(--muted-foreground); font-size: 12px; }
+.signup-download-arrow { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 7px; background: var(--primary); color: var(--primary-foreground); }
+.signup-download-unavailable { color: var(--muted-foreground); }
+.signup-download-error { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.signup-download-footer { display: flex; gap: 12px 16px; justify-content: space-between; align-items: center; padding: 14px 32px; border-top: 1px solid var(--border); }
+.signup-download-footer a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+@media (max-width: 600px) {
+  .signup-download-header, .signup-download-body, .signup-download-footer { padding-left: 16px; padding-right: 16px; }
+  .signup-download-grid { grid-template-columns: 1fr; }
+  .signup-download-footer { display: grid; justify-items: center; }
+  .signup-download-footer .btn { width: 100%; }
+}
 
 /* analytics (pages/Analytics.tsx). Chart colours: one blue for amounts (light = little, dark = a lot); order types
    use three fixed colours (checked for colour-blind readers) and always show their name and figure as well. */
