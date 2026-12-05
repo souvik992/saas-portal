@@ -2,9 +2,9 @@
 
 let tracker: Promise<void> | undefined;
 const permitted = () => location.hostname === "portal.posinext.com"
-  && document.cookie.split("; ").includes("posinext_analytics=yes");
+  && !document.cookie.split("; ").includes("posinext_analytics=no"); // on unless turned off
 
-/** Load the Hub's tracker on registration only, with consent shared by the public website. */
+/** Load the Hub's tracker on registration only; analytics is on unless turned off on the public website. */
 export function prepareSignupTracking(): void {
   if (tracker || !permitted()) return;
   tracker = new Promise((resolve) => {
