@@ -113,5 +113,10 @@
   "model": "@cf/black-forest-labs/flux-1-schnell",
   "quality": "8 steps",
   "prompt": "A restaurant building on the left linked by arrows to a stack of food trays and a covered serving dish, a delivery van and a party tent with balloons, with a calendar and a coin stack beside the tent to show planned bookings and advance payments.. Clean flat isometric vector illustration, modern SaaS infographic style, simple geometric objects and icons joined by arrows and dotted connector lines, soft off-white background, POSINEXT palette of crimson red and deep navy with light grey and a touch of warm orange, smooth soft shadows, plain unlabelled shapes, generous empty space, minimal and uncluttered, wide landscape 16:9 composition."
+ },
+ "local-seo-restaurant-website-india": {
+  "model": "@cf/black-forest-labs/flux-1-schnell",
+  "quality": "8 steps",
+  "prompt": "A closed laptop and a folded paper menu card in the centre, linked by arrows to a large map pin, a magnifying glass and a small restaurant storefront, with a star badge and a rising bar chart beside the storefront.. Clean flat isometric vector illustration, modern SaaS infographic style, simple geometric objects and icons joined by arrows and dotted connector lines, soft off-white background, POSINEXT palette of crimson red and deep navy with light grey and a touch of warm orange, smooth soft shadows, plain unlabelled shapes, generous empty space, minimal and uncluttered, wide landscape 16:9 composition."
  }
 }

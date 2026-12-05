@@ -31,6 +31,7 @@ Prices: Free plan ₹0 (one billing PC, for businesses billing up to ₹12 lakh 
 
 ## Guides
 
+- [Local SEO for Restaurant Websites: Menu Pages, Schema, Near Me](https://posinext.com/blog/local-seo-restaurant-website-india/): Local SEO for restaurant websites in India: text menu pages, outlet pages, restaurant schema, near me searches without keyword stuffing, and a 30-day plan.
 - [Catering and Party Orders: Pricing, Menus and Booking Guide](https://posinext.com/blog/catering-party-orders-restaurants-india/): How restaurants in India take catering and party orders: party menus, per-plate pricing, a ₹ worked example, GST and FSSAI basics, and a booking process.
 - [Corporate Lunch Orders: How Restaurants Win Bulk Office Orders](https://posinext.com/blog/corporate-lunch-orders-restaurants-india/): How restaurants in India win corporate lunch orders: office menus, per-head pricing, GST and TDS on bulk orders, an illustrative ₹ example and a 30-day plan.
 - [QR Code Table Ordering: Does It Raise Order Value and Table Turns?](https://posinext.com/blog/qr-code-table-ordering-restaurants/): Does QR code table ordering raise order value and table turns? What research shows, an illustrative ₹ example and a 4-week test for Indian restaurants.
