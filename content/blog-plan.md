@@ -35,6 +35,34 @@ Each post goes deep on one channel or problem and links back to the pillar guide
 - Allowed HTML in body_html: p h2 h3 ul ol li strong em blockquote table thead tbody tr th td a br. No h1, images,
   classes, scripts or inline styles.
 
+## Writing style (read before drafting, check again before committing)
+
+Write the way an experienced person from the POSINEXT team would explain this to a restaurant owner they know:
+direct, specific and a little opinionated. The test is "would a busy owner in Pune or Kolkata read this to the end?"
+
+- Open with the owner's actual situation or problem in the first two sentences. No warm-up, no definitions of things
+  they already know, no "In today's fast-paced restaurant industry".
+- Vary rhythm: mix short sentences (four or five words) with longer ones; vary paragraph length too, including some
+  one-line paragraphs. Don't give every section the same shape (intro line, three bullets, wrap-up line).
+- Be concrete: real menu items, real Indian cities and outlet types, ₹ figures (illustrative ones labelled), exact
+  menu paths or settings, what goes wrong at 9 pm on a Saturday. Prefer one sharp example over three general ones.
+- Take positions where the evidence supports them ("skip this if you do under 30 orders a day", "most owners
+  overpay here") and say plainly when something depends on the city, platform or contract.
+- Plain Indian English as owners speak it: "outlet", "billing counter", "KOT", "aggregator", "lakh". Contractions
+  are fine. Use "we" for the POSINEXT team and "you" for the owner.
+- Avoid stock AI phrasing and padding: delve, crucial, landscape, seamless, robust, leverage, unlock, elevate,
+  streamline, game-changer, navigate (figuratively), "it's important to note", "whether you're X or Y",
+  "not just X but Y", "here's the thing", "let's dive in", "in conclusion", "in short", "at the end of the day",
+  rhetorical question openers, groups of three adjectives, and summary paragraphs that repeat the section above.
+  Use em dashes sparingly (at most a few per post).
+- Headings should read like what an owner would search or ask ("What Swiggy actually deducts from a ₹500 order"),
+  not labels ("Overview", "Key Benefits", "Conclusion"). End on a useful next step, not a recap.
+- Honesty still comes first: no invented personal anecdotes, customers, staff, quotes or "when I ran a restaurant"
+  stories, and no fake named author. Specificity comes from research, product knowledge and labelled illustrative
+  examples, not from made-up experience.
+- Final edit pass: read the draft top to bottom once more, cut 10% (filler sentences, repeated points, hedges like
+  "can help to"), and rewrite any sentence that sounds like a template.
+
 ## Topic queue (channel → post)
 
 - [x] Pillar: How to get more restaurant customers in India, 8 channels compared — restaurant-marketing-channels-india (2026-11-19)

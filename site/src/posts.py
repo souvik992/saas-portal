@@ -332,7 +332,7 @@ def build(simple, write):
         related = ([q for q in others if q["category"] == p["category"]] + [q for q in others if q["category"] != p["category"]])[:3]
         toc_html = ('<aside class="toc" aria-label="On this page"><b>On this page</b><ol>'
                     + "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in toc) + "</ol></aside>") if len(toc) >= 3 else ""
-        caption = "<figcaption>AI-generated illustration</figcaption>" if p["image"] and p["ai"] else ""
+        caption = ""  # covers are shown without an "AI-generated" caption (owner's choice, 2026-12-05)
         bc, bc_schema = crumbs([("Blog", "/blog/"), (title.split(":")[0], f"/blog/{slug}/")])
         art = (f'{bc}<article class="bp"><header class="w bp-h"><div class="bp-hi"><span class="cat">{esc(p["category"])}</span>'
                f'<h1>{title}</h1><p class="lead">{desc}</p>{byline(p)}</div></header>'
